@@ -25,6 +25,7 @@ import { HEALTH_STATUS_LABELS, formatHealthDate } from '@/lib/health-format';
 import { listingFeedbackUrl } from '@/lib/feedback';
 import { alternativesPage, getRelatedAgents } from '@/lib/related';
 import { isFeaturedLive, isSponsoredLive, today } from '@/lib/promoted';
+import { rolesForAgent } from '@/lib/roles';
 import { getTasks } from '@/lib/tasks';
 import {
   DEFAULT_ARCHIVE_REASON,
@@ -395,6 +396,26 @@ export default async function AgentPage({
                   {agent.tier === 'premium' && <Badge variant="amber">Premium</Badge>}
                 </div>
               )}
+              {(() => {
+                const matchedRoles = rolesForAgent(agent);
+                if (matchedRoles.length === 0) return null;
+                return (
+                  <div className="flex items-center gap-1.5 flex-wrap mt-2.5">
+                    <span className="mono text-[11px] font-bold uppercase tracking-[0.1em] text-[var(--dir-muted)]">
+                      Stack role:
+                    </span>
+                    {matchedRoles.map((r) => (
+                      <Link
+                        key={r.slug}
+                        href={`/roles/${r.slug}`}
+                        className="mono inline-flex items-center border border-[var(--dir-ink)]! px-2 py-0.5 text-[12px] font-bold text-[var(--dir-ink)] no-underline hover:bg-[var(--dir-yellow)] hover:text-[var(--dir-on-yellow)]"
+                      >
+                        {r.number} · {r.shortName}
+                      </Link>
+                    ))}
+                  </div>
+                );
+              })()}
               {sponsored && (
                 <p className="text-sm text-[var(--dir-muted)] mt-2">
                   Sponsored: a paid placement. On this website it comes first, labeled, among the tools for

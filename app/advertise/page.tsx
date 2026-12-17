@@ -46,8 +46,10 @@ export default function AdvertisePage() {
                 the same slot on the latest <Link href="/drops" className={LINK}>weekly drop</Link> page;
               </li>
               <li>
-                first place, labeled, among the tools for each task it does: the homepage answer, the{' '}
-                <Link href="/tasks" className={LINK}>task pages</Link> and Browse by task;
+                first place, labeled, among the tools for each{' '}
+                <Link href="/roles" className={LINK}>stack role</Link> (Authorization, Testing &amp; Evals, Guardrails,
+                Sandboxes, and more) and <Link href="/tasks" className={LINK}>task</Link> it matches: role pages, task
+                pages, homepage answers, and Browse by role or task;
               </li>
               <li>its own page, its cards and compare, each with the Sponsored label, so readers always know it is paid.</li>
             </ul>

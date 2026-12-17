@@ -4,6 +4,20 @@ Every release of [Agent Switchboard](https://agentswitchboard.dev), newest first
 
 Versions follow MAJOR.MINOR.PATCH: a minor version adds features, a patch fixes or adjusts. Versions before 2.2.0 were assigned afterwards, reconstructed from the git history. "Directory" lines summarize catalog changes since the previous release; the full log of every listing added, updated or removed is on [/changelog](https://agentswitchboard.dev/changelog), and batch by batch on [/drops](https://agentswitchboard.dev/drops). From 2.2.0 on, each minor release opens with its highlights, what you can do now with a link to try it, which [/whats-new](https://agentswitchboard.dev/whats-new) also shows.
 
+## [2.23.0] - 2026-12-17 - Agent Stack Roles: 9 architectural layers from authorization to testing
+
+### Highlights
+- Browse the 9 architectural roles every production AI agent stack needs — Authorization & Identity, Testing & Evals, Guardrails & Security, Sandboxes & Execution, Memory & Context, Observability & Cost, Orchestration & Harnesses, Autonomous & Coding Agents, and App & Data Connectors — on the new Switchboard Architecture Blueprint. [Try it](https://agentswitchboard.dev/roles)
+- Filter any directory search by architectural role on `/browse?role=testing` or `/browse?role=authorization` alongside categories, Official, Verified, and MCP filters, and jump directly to peer layers from clickable Stack Role pills on every listing page. [Try it](https://agentswitchboard.dev/browse?role=authorization)
+- Query roles programmatically through the new organic REST endpoints `GET /api/roles`, `GET /api/roles/{slug}`, and `GET /api/agents?role={slug}` documented in OpenAPI. [Try it](https://agentswitchboard.dev/roles/testing)
+- Sponsor placements now also pin matching listings first (clearly labeled) on every Role page and Browse-by-role view while keeping MCP, WebMCP, and REST role APIs 100% organic. [Try it](https://agentswitchboard.dev/advertise)
+
+### Added
+- Declarative architectural role rules (`content/roles.json`, `lib/role-match.ts`, `lib/roles.ts`) with optional per-listing `roles` override support (`lib/types.ts`) validated in CI by `scripts/validate-content.ts`.
+- `/roles` Switchboard Architecture Blueprint and 9 statically generated `/roles/[slug]` role landing pages with live tool/Official/MCP counts, promoted-first listings, top-3 side-by-side compare links, related tasks and stacks, JSON-LD `ItemList`, and organic plain-text agent views.
+- Compact 9-layer Stack Roles strip on the homepage (`components/RoleBlueprint.tsx`), clickable Stack Role pills on `/agents/[slug]`, `All roles` filter dropdown + `RoleBanner` on `/browse`, and Header/Footer/sitemap links.
+- Organic public REST endpoints `GET /api/roles`, `GET /api/roles/[slug]`, and `?role=` filtering on `GET /api/agents`, with full `public/openapi.json` schema parity.
+
 ## [2.22.1] - 2026-12-06 - Listing URLs, MCP addresses, and the verified sweep
 
 ### Highlights

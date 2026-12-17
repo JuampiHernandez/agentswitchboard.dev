@@ -16,9 +16,11 @@ import { parseFlag } from '@/lib/search';
  */
 export function CatalogFilters({
   categories,
+  roles,
   vendorName,
 }: {
   categories: { slug: string; name: string }[];
+  roles?: { slug: string; number: string; name: string }[];
   vendorName?: string;
 }) {
   const router = useRouter();
@@ -28,6 +30,7 @@ export function CatalogFilters({
   const auth = normalizeAuthTypes(searchParams.get('auth')?.split(',') ?? []);
   const noAuth = auth.length === 1 && auth[0] === 'none';
   const category = searchParams.get('category') ?? '';
+  const role = searchParams.get('role') ?? '';
 
   const update = useCallback(
     (changes: Record<string, string | null>) => {
@@ -90,6 +93,32 @@ export function CatalogFilters({
         <LockOpen className="w-3.5 h-3.5" aria-hidden />
         No auth needed
       </button>
+
+      {roles && roles.length > 0 && (
+        <>
+          <label className="sr-only" htmlFor="role-filter">
+            Stack Role
+          </label>
+          <select
+            id="role-filter"
+            value={role}
+            onChange={(e) => {
+              count('filter_change', { filter: 'role', value: e.target.value || 'all' });
+              update({ role: e.target.value || null });
+            }}
+            className={`min-h-11 max-w-full rounded-none border-2 border-[var(--dir-ink)]! px-3 text-sm font-bold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--dir-ink)] ${
+              role ? FILTER_ON : FILTER_OFF
+            }`}
+          >
+            <option value="">All roles</option>
+            {roles.map((r) => (
+              <option key={r.slug} value={r.slug}>
+                {r.number} · {r.name}
+              </option>
+            ))}
+          </select>
+        </>
+      )}
 
       <label className="sr-only" htmlFor="category-filter">
         Category

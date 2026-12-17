@@ -83,6 +83,8 @@ export interface Agent {
   wellKnownUrl?: string;
   agentCardJson?: string;
   categories: Category[];
+  /** Optional explicit architectural role overrides (slugs from content/roles.json). */
+  roles?: string[];
   tags: string[];
   skills: AgentSkill[];
   authType: 'apiKey' | 'oauth2' | 'bearer' | 'none';

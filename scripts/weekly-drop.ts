@@ -1021,6 +1021,8 @@ interface AgentInput {
   providerUrl: string;
   agentUrl: string;
   categories: string[];
+  /** Optional explicit stack role override (slugs from content/roles.json). Omit by default. */
+  roles?: string[];
   tags?: string[];
   authType?: 'apiKey' | 'oauth2' | 'bearer' | 'none';
   accessMethods?: ('api' | 'mcp' | 'cli' | 'browser-extension')[];
@@ -1079,6 +1081,7 @@ function createAgent(agent: AgentInput, catSlugs: Set<string>): 'created' | 'ski
     agentUrl: agent.agentUrl,
     wellKnownUrl: agent.wellKnownUrl ?? undefined,
     categories: agent.categories,
+    ...(agent.roles?.length ? { roles: agent.roles } : {}),
     tags: agent.tags ?? [],
     skills: agent.skills ?? [],
     authType: agent.authType ?? 'apiKey',

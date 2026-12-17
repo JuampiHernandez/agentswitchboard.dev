@@ -10,6 +10,7 @@ import { useMyStack } from '@/lib/my-stack';
 
 const navLinks = [
   { href: '/browse', label: 'Browse' },
+  { href: '/roles', label: 'Roles' },
   { href: '/categories', label: 'Categories' },
   { href: '/for-agents', label: 'For agents' },
   { href: '/submit', label: 'List Your Agent' },
