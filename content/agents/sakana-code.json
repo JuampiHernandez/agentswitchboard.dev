@@ -1,0 +1,46 @@
+{
+  "id": "sakana-code",
+  "name": "Sakana Code",
+  "slug": "sakana-code",
+  "description": "Runs Sakana AI's open-source, extensible coding agent CLI backed by a frontend-agnostic Rust core and plugin system for editing code in the terminal.",
+  "providerName": "Sakana AI",
+  "providerUrl": "https://sakana.ai",
+  "agentUrl": "https://github.com/SakanaAI/SakanaCode",
+  "categories": [
+    "code-devtools",
+    "autonomous-agents"
+  ],
+  "tags": [
+    "terminal-agent",
+    "agentic-coding",
+    "rust",
+    "edit-code",
+    "sakana-ai",
+    "coding-cli"
+  ],
+  "skills": [],
+  "authType": "apiKey",
+  "supportsStreaming": true,
+  "supportsPushNotifications": false,
+  "install": {
+    "type": "binary",
+    "command": "curl -fsSL https://dl.code.sakana.ai/cli/install.sh | sh"
+  },
+  "status": "published",
+  "featured": false,
+  "verified": true,
+  "official": true,
+  "tier": "free",
+  "discoveredBy": "manual",
+  "accessMethods": [
+    "cli",
+    "api"
+  ],
+  "createdAt": "2026-12-17T06:28:03.068Z",
+  "updatedAt": "2026-12-17T06:28:03.068Z",
+  "openSource": true,
+  "license": "Apache-2.0",
+  "deployment": [
+    "local"
+  ]
+}

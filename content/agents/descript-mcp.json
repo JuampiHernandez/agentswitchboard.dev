@@ -1,0 +1,49 @@
+{
+  "id": "descript-mcp",
+  "name": "Descript MCP",
+  "slug": "descript-mcp",
+  "description": "Edits video and audio projects by transcript from coding and chat agents via Descript's official OAuth-authenticated hosted MCP server and API.",
+  "providerName": "Descript",
+  "providerUrl": "https://www.descript.com",
+  "agentUrl": "https://github.com/descriptinc/descript-mcp",
+  "categories": [
+    "content-media",
+    "voice-messaging"
+  ],
+  "tags": [
+    "video-editing",
+    "audio-editing",
+    "transcription",
+    "hosted-mcp",
+    "descript",
+    "media-production"
+  ],
+  "skills": [
+    {
+      "id": "edit-video-by-text",
+      "name": "Edit Media by Transcript",
+      "description": "Edits Descript video and audio compositions by modifying project transcripts and media tracks over OAuth MCP."
+    }
+  ],
+  "authType": "oauth2",
+  "supportsStreaming": false,
+  "supportsPushNotifications": false,
+  "mcpEndpoint": "https://api.descript.com/v2/mcp",
+  "quickstartUrl": "https://www.descript.com/mcp",
+  "status": "published",
+  "featured": false,
+  "verified": true,
+  "tier": "free",
+  "discoveredBy": "manual",
+  "accessMethods": [
+    "mcp",
+    "api"
+  ],
+  "createdAt": "2026-12-17T06:28:03.175Z",
+  "updatedAt": "2026-12-17T06:28:03.175Z",
+  "openSource": true,
+  "license": "Apache-2.0",
+  "deployment": [
+    "hosted"
+  ]
+}

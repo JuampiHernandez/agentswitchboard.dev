@@ -1,0 +1,42 @@
+{
+  "id": "webmcp-tools",
+  "name": "GoogleChromeLabs WebMCP Tools",
+  "slug": "webmcp-tools",
+  "description": "Builds, tests, and inspects WebMCP browser-native agent tools using Chrome Labs' official open-source SDK, CLI utilities, and browser extension demos.",
+  "providerName": "Google Chrome Labs",
+  "providerUrl": "https://github.com/GoogleChromeLabs",
+  "agentUrl": "https://github.com/GoogleChromeLabs/webmcp-tools",
+  "categories": [
+    "browser-computer",
+    "code-devtools"
+  ],
+  "tags": [
+    "webmcp",
+    "browser-extension",
+    "chrome",
+    "browser-automation",
+    "mcp-tools",
+    "web-standards"
+  ],
+  "skills": [],
+  "authType": "none",
+  "supportsStreaming": false,
+  "supportsPushNotifications": false,
+  "status": "published",
+  "featured": false,
+  "verified": true,
+  "tier": "free",
+  "discoveredBy": "manual",
+  "accessMethods": [
+    "cli",
+    "browser-extension",
+    "api"
+  ],
+  "createdAt": "2026-12-17T06:28:03.164Z",
+  "updatedAt": "2026-12-17T06:28:03.164Z",
+  "openSource": true,
+  "license": "Apache-2.0",
+  "deployment": [
+    "local"
+  ]
+}

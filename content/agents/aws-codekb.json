@@ -1,0 +1,43 @@
+{
+  "id": "aws-codekb",
+  "name": "AWS CodeKB",
+  "slug": "aws-codekb",
+  "description": "Indexes and queries cross-repository code knowledge for coding agents and engineers using AWS Labs' open-source CLI and MCP server.",
+  "providerName": "Amazon (AWS)",
+  "providerUrl": "https://aws.amazon.com",
+  "agentUrl": "https://github.com/awslabs/codekb",
+  "categories": [
+    "code-devtools",
+    "memory-state"
+  ],
+  "tags": [
+    "code-search",
+    "knowledge-base",
+    "rag",
+    "repositories",
+    "aws",
+    "mcp-server"
+  ],
+  "skills": [],
+  "authType": "none",
+  "supportsStreaming": false,
+  "supportsPushNotifications": false,
+  "status": "published",
+  "featured": false,
+  "verified": true,
+  "official": true,
+  "tier": "free",
+  "discoveredBy": "manual",
+  "accessMethods": [
+    "cli",
+    "mcp"
+  ],
+  "createdAt": "2026-12-17T06:28:03.049Z",
+  "updatedAt": "2026-12-17T06:28:03.049Z",
+  "openSource": true,
+  "license": "Apache-2.0",
+  "deployment": [
+    "local",
+    "self-hosted"
+  ]
+}

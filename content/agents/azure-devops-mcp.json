@@ -1,0 +1,54 @@
+{
+  "id": "azure-devops-mcp",
+  "name": "Azure DevOps MCP Server",
+  "slug": "azure-devops-mcp",
+  "description": "Connects coding agents directly to Azure DevOps projects, repositories, work items, pull requests, and CI/CD pipelines via Microsoft's official MCP server.",
+  "providerName": "Microsoft",
+  "providerUrl": "https://www.microsoft.com",
+  "agentUrl": "https://github.com/microsoft/azure-devops-mcp",
+  "categories": [
+    "code-devtools",
+    "productivity"
+  ],
+  "tags": [
+    "azure-devops",
+    "issue-tracking",
+    "ci-cd",
+    "pull-requests",
+    "microsoft",
+    "mcp-server"
+  ],
+  "skills": [
+    {
+      "id": "query-work-items",
+      "name": "Manage Work Items",
+      "description": "Creates, searches, and updates Azure DevOps work items, sprints, and board state from an MCP client."
+    },
+    {
+      "id": "inspect-repos-pipelines",
+      "name": "Inspect Repos & Pipelines",
+      "description": "Lists Azure DevOps repositories, reviews pull requests, and checks build pipeline statuses and logs."
+    }
+  ],
+  "authType": "oauth2",
+  "supportsStreaming": false,
+  "supportsPushNotifications": false,
+  "quickstartUrl": "https://learn.microsoft.com/en-us/azure/devops/mcp-server/remote-mcp-server",
+  "status": "published",
+  "featured": false,
+  "verified": true,
+  "official": true,
+  "tier": "free",
+  "discoveredBy": "manual",
+  "accessMethods": [
+    "mcp"
+  ],
+  "createdAt": "2026-12-17T06:28:03.011Z",
+  "updatedAt": "2026-12-17T06:28:03.011Z",
+  "openSource": true,
+  "license": "MIT",
+  "deployment": [
+    "hosted",
+    "local"
+  ]
+}

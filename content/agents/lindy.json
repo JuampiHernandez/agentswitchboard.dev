@@ -1,0 +1,49 @@
+{
+  "id": "lindy",
+  "name": "Lindy",
+  "slug": "lindy",
+  "description": "Runs self-serve AI employees and multi-app automations across email, calendar, CRM, and Slack, accessible to other agents via Lindy's hosted OAuth MCP server.",
+  "providerName": "Lindy",
+  "providerUrl": "https://www.lindy.ai",
+  "agentUrl": "https://www.lindy.ai",
+  "categories": [
+    "autonomous-agents",
+    "productivity",
+    "orchestration"
+  ],
+  "tags": [
+    "workflow-automation",
+    "integrations",
+    "hosted-mcp",
+    "ai-employee",
+    "email",
+    "scheduling"
+  ],
+  "skills": [
+    {
+      "id": "run-lindy-workflows",
+      "name": "Run Workspace Automations",
+      "description": "Triggers and manages Lindy workspace automations and connected app actions over OAuth MCP."
+    }
+  ],
+  "authType": "oauth2",
+  "supportsStreaming": false,
+  "supportsPushNotifications": true,
+  "mcpEndpoint": "https://api.lindy.ai/mcp",
+  "quickstartUrl": "https://docs.lindy.ai/integrations/lindy-mcp-server",
+  "status": "published",
+  "featured": false,
+  "verified": true,
+  "tier": "free",
+  "discoveredBy": "manual",
+  "accessMethods": [
+    "mcp",
+    "api"
+  ],
+  "createdAt": "2026-12-17T06:28:03.185Z",
+  "updatedAt": "2026-12-17T06:28:03.185Z",
+  "openSource": false,
+  "deployment": [
+    "hosted"
+  ]
+}

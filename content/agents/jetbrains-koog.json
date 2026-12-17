@@ -1,0 +1,42 @@
+{
+  "id": "jetbrains-koog",
+  "name": "JetBrains Koog",
+  "slug": "jetbrains-koog",
+  "description": "Builds predictable, fault-tolerant JVM and Kotlin AI agents with typed tool calling, graph strategies, persistence, and MCP support from JetBrains.",
+  "providerName": "JetBrains",
+  "providerUrl": "https://www.jetbrains.com",
+  "agentUrl": "https://github.com/JetBrains/koog",
+  "categories": [
+    "orchestration",
+    "code-devtools"
+  ],
+  "tags": [
+    "kotlin",
+    "jvm",
+    "agent-framework",
+    "jetbrains",
+    "mcp-client",
+    "multi-agent"
+  ],
+  "skills": [],
+  "authType": "apiKey",
+  "supportsStreaming": true,
+  "supportsPushNotifications": false,
+  "status": "published",
+  "featured": false,
+  "verified": true,
+  "tier": "free",
+  "discoveredBy": "manual",
+  "accessMethods": [
+    "api",
+    "mcp"
+  ],
+  "createdAt": "2026-12-17T06:28:03.145Z",
+  "updatedAt": "2026-12-17T06:28:03.145Z",
+  "openSource": true,
+  "license": "Apache-2.0",
+  "deployment": [
+    "local",
+    "self-hosted"
+  ]
+}

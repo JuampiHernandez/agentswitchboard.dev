@@ -1,0 +1,52 @@
+{
+  "id": "nvidia-skillevaluator",
+  "name": "NVIDIA SkillEvaluator",
+  "slug": "nvidia-skillevaluator",
+  "description": "Evaluates AI agent skills and plugins with multi-tier quality gates, security scanning, harness compatibility checks, and semantic benchmarks from NVIDIA.",
+  "providerName": "NVIDIA",
+  "providerUrl": "https://www.nvidia.com",
+  "agentUrl": "https://github.com/NVIDIA/SkillEvaluator",
+  "categories": [
+    "code-devtools",
+    "security"
+  ],
+  "tags": [
+    "evals",
+    "evaluation",
+    "skill-testing",
+    "security-scanning",
+    "nvidia",
+    "quality-gates"
+  ],
+  "skills": [
+    {
+      "id": "evaluate-agent-skills",
+      "name": "Evaluate Agent Skills",
+      "description": "Scores agent skill packages across static quality checks, security scans, and cross-harness compatibility."
+    }
+  ],
+  "authType": "none",
+  "supportsStreaming": false,
+  "supportsPushNotifications": false,
+  "install": {
+    "type": "pip",
+    "command": "pip install skillevaluator"
+  },
+  "status": "published",
+  "featured": false,
+  "verified": true,
+  "official": true,
+  "tier": "free",
+  "discoveredBy": "manual",
+  "accessMethods": [
+    "cli",
+    "api"
+  ],
+  "createdAt": "2026-12-17T06:28:02.971Z",
+  "updatedAt": "2026-12-17T06:28:02.971Z",
+  "openSource": true,
+  "license": "Apache-2.0",
+  "deployment": [
+    "local"
+  ]
+}

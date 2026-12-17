@@ -1,0 +1,49 @@
+{
+  "id": "open-swe",
+  "name": "Open SWE",
+  "slug": "open-swe",
+  "description": "Runs an open-source asynchronous software engineering agent from LangChain that plans, writes, tests, and opens pull requests for coding tasks.",
+  "providerName": "LangChain",
+  "providerUrl": "https://www.langchain.com",
+  "agentUrl": "https://github.com/langchain-ai/open-swe",
+  "categories": [
+    "code-devtools",
+    "autonomous-agents"
+  ],
+  "tags": [
+    "async-coding",
+    "software-engineering",
+    "pull-requests",
+    "langchain",
+    "code-generation",
+    "open-source"
+  ],
+  "skills": [
+    {
+      "id": "async-issue-resolution",
+      "name": "Async Issue Resolution",
+      "description": "Plans multi-file changes from engineering tickets, edits code in a sandbox, and opens pull requests for review."
+    }
+  ],
+  "authType": "apiKey",
+  "supportsStreaming": true,
+  "supportsPushNotifications": false,
+  "status": "published",
+  "featured": false,
+  "verified": true,
+  "official": true,
+  "tier": "free",
+  "discoveredBy": "manual",
+  "accessMethods": [
+    "api",
+    "cli"
+  ],
+  "createdAt": "2026-12-17T06:28:02.943Z",
+  "updatedAt": "2026-12-17T06:28:02.943Z",
+  "openSource": true,
+  "license": "MIT",
+  "deployment": [
+    "self-hosted",
+    "local"
+  ]
+}

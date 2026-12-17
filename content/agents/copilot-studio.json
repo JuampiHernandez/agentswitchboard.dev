@@ -5,7 +5,7 @@
   "description": "Microsoft's low-code platform for building custom AI copilots and agents with enterprise connectors, knowledge grounding, and MCP support.",
   "providerName": "Microsoft",
   "providerUrl": "https://microsoft.com",
-  "agentUrl": "https://www.microsoft.com/en-us/microsoft-copilot/microsoft-copilot-studio",
+  "agentUrl": "https://www.microsoft.com/en-us/copilot/products/copilot-studio",
   "categories": [
     "infrastructure",
     "scheduling"
@@ -31,5 +31,5 @@
     "mcp"
   ],
   "createdAt": "2026-03-22T09:53:24.827Z",
-  "updatedAt": "2026-11-02T07:34:56.527Z"
+  "updatedAt": "2026-12-17T06:28:04.910Z"
 }

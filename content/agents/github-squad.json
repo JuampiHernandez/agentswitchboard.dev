@@ -1,0 +1,41 @@
+{
+  "id": "github-squad",
+  "name": "GitHub Squad",
+  "slug": "github-squad",
+  "description": "Coordinates multi-agent engineering teams inside any repository using GitHub's open-source CLI framework for assigning roles, tasks, and reviews.",
+  "providerName": "GitHub",
+  "providerUrl": "https://github.com",
+  "agentUrl": "https://github.com/github/squad",
+  "categories": [
+    "orchestration",
+    "code-devtools"
+  ],
+  "tags": [
+    "multi-agent",
+    "agent-orchestration",
+    "github",
+    "coding-team",
+    "repositories",
+    "cli"
+  ],
+  "skills": [],
+  "authType": "oauth2",
+  "supportsStreaming": true,
+  "supportsPushNotifications": false,
+  "status": "published",
+  "featured": false,
+  "verified": true,
+  "official": true,
+  "tier": "free",
+  "discoveredBy": "manual",
+  "accessMethods": [
+    "cli"
+  ],
+  "createdAt": "2026-12-17T06:28:02.991Z",
+  "updatedAt": "2026-12-17T06:28:02.991Z",
+  "openSource": true,
+  "license": "MIT",
+  "deployment": [
+    "local"
+  ]
+}

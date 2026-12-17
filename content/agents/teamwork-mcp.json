@@ -5,7 +5,7 @@
   "description": "Lets AI tools manage Teamwork.com projects, tasks, time logs, people, help desk tickets, and Spaces pages via a hosted MCP server with role-scoped endpoints.",
   "providerName": "Teamwork.com",
   "providerUrl": "https://www.teamwork.com",
-  "agentUrl": "https://github.com/teamwork/mcp",
+  "agentUrl": "https://www.teamwork.com/ai/mcp/",
   "categories": [
     "productivity"
   ],
@@ -57,5 +57,5 @@
     "mcp"
   ],
   "createdAt": "2026-10-10T21:22:01.532Z",
-  "updatedAt": "2026-10-10T21:22:01.532Z"
+  "updatedAt": "2026-12-17T06:28:06.517Z"
 }

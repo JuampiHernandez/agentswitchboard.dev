@@ -1,0 +1,44 @@
+{
+  "id": "vercel-workflow",
+  "name": "Vercel Workflow",
+  "slug": "vercel-workflow",
+  "description": "Builds durable, observable, and resumable multi-step AI agent workflows in TypeScript with automatic retries and state persistence from Vercel.",
+  "providerName": "Vercel",
+  "providerUrl": "https://vercel.com",
+  "agentUrl": "https://github.com/vercel/workflow",
+  "categories": [
+    "orchestration",
+    "infrastructure"
+  ],
+  "tags": [
+    "durable-execution",
+    "workflow-automation",
+    "typescript",
+    "observability",
+    "vercel",
+    "stateful-workflows"
+  ],
+  "skills": [],
+  "authType": "none",
+  "supportsStreaming": true,
+  "supportsPushNotifications": false,
+  "status": "published",
+  "featured": false,
+  "verified": true,
+  "official": true,
+  "tier": "free",
+  "discoveredBy": "manual",
+  "accessMethods": [
+    "api",
+    "cli"
+  ],
+  "createdAt": "2026-12-17T06:28:03.001Z",
+  "updatedAt": "2026-12-17T06:28:03.001Z",
+  "openSource": true,
+  "license": "Apache-2.0",
+  "deployment": [
+    "hosted",
+    "self-hosted",
+    "local"
+  ]
+}

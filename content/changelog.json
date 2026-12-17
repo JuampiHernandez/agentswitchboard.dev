@@ -1,6 +1,341 @@
 [
   {
     "action": "updated",
+    "slug": "culture-amp",
+    "name": "Culture Amp",
+    "note": "mcpEndpoint updated",
+    "date": "2026-12-17"
+  },
+  {
+    "action": "updated",
+    "slug": "teamwork-mcp",
+    "name": "Teamwork.com MCP Server",
+    "note": "agentUrl updated",
+    "date": "2026-12-17"
+  },
+  {
+    "action": "updated",
+    "slug": "fastapi-mcp",
+    "name": "FastAPI-MCP",
+    "note": "providerUrl updated",
+    "date": "2026-12-17"
+  },
+  {
+    "action": "updated",
+    "slug": "copilot-studio",
+    "name": "Copilot Studio",
+    "note": "agentUrl updated",
+    "date": "2026-12-17"
+  },
+  {
+    "action": "updated",
+    "slug": "artifactories",
+    "name": "Artifactories",
+    "note": "providerUrl updated",
+    "date": "2026-12-17"
+  },
+  {
+    "action": "added",
+    "slug": "tinyfish",
+    "name": "TinyFish",
+    "date": "2026-12-17"
+  },
+  {
+    "action": "added",
+    "slug": "lindy",
+    "name": "Lindy",
+    "date": "2026-12-17"
+  },
+  {
+    "action": "added",
+    "slug": "extend-ai",
+    "name": "Extend",
+    "date": "2026-12-17"
+  },
+  {
+    "action": "added",
+    "slug": "descript-mcp",
+    "name": "Descript MCP",
+    "date": "2026-12-17"
+  },
+  {
+    "action": "added",
+    "slug": "taskade",
+    "name": "Taskade",
+    "date": "2026-12-17"
+  },
+  {
+    "action": "added",
+    "slug": "webmcp-tools",
+    "name": "GoogleChromeLabs WebMCP Tools",
+    "date": "2026-12-17"
+  },
+  {
+    "action": "added",
+    "slug": "prest",
+    "name": "pREST",
+    "date": "2026-12-17"
+  },
+  {
+    "action": "added",
+    "slug": "agency-swarm",
+    "name": "Agency Swarm",
+    "date": "2026-12-17"
+  },
+  {
+    "action": "added",
+    "slug": "agnes-harness",
+    "name": "Agnes Harness",
+    "date": "2026-12-17"
+  },
+  {
+    "action": "added",
+    "slug": "jetbrains-koog",
+    "name": "JetBrains Koog",
+    "date": "2026-12-17"
+  },
+  {
+    "action": "added",
+    "slug": "kagent",
+    "name": "kagent",
+    "date": "2026-12-17"
+  },
+  {
+    "action": "added",
+    "slug": "davinci-resolve-mcp",
+    "name": "DaVinci Resolve MCP",
+    "date": "2026-12-17"
+  },
+  {
+    "action": "added",
+    "slug": "dimensional-os",
+    "name": "Dimensional OS",
+    "date": "2026-12-17"
+  },
+  {
+    "action": "added",
+    "slug": "agent-client-protocol",
+    "name": "Agent Client Protocol",
+    "date": "2026-12-17"
+  },
+  {
+    "action": "added",
+    "slug": "executor-sh",
+    "name": "Executor",
+    "date": "2026-12-17"
+  },
+  {
+    "action": "added",
+    "slug": "solace-agent-mesh",
+    "name": "Solace Agent Mesh",
+    "date": "2026-12-17"
+  },
+  {
+    "action": "added",
+    "slug": "kubernetes-agent-sandbox",
+    "name": "Kubernetes Agent Sandbox",
+    "date": "2026-12-17"
+  },
+  {
+    "action": "added",
+    "slug": "rivet-agentos",
+    "name": "Rivet AgentOS",
+    "date": "2026-12-17"
+  },
+  {
+    "action": "added",
+    "slug": "codeg",
+    "name": "Codeg",
+    "date": "2026-12-17"
+  },
+  {
+    "action": "added",
+    "slug": "hithink-financial-api",
+    "name": "Hithink Financial API",
+    "date": "2026-12-17"
+  },
+  {
+    "action": "added",
+    "slug": "uipath-mcp",
+    "name": "UiPath MCP Server",
+    "date": "2026-12-17"
+  },
+  {
+    "action": "added",
+    "slug": "higgsfield-mcp",
+    "name": "Higgsfield MCP",
+    "date": "2026-12-17"
+  },
+  {
+    "action": "added",
+    "slug": "automation-anywhere-mcp",
+    "name": "Automation Anywhere MCP Server",
+    "date": "2026-12-17"
+  },
+  {
+    "action": "added",
+    "slug": "replit-amuse",
+    "name": "Replit Amuse",
+    "date": "2026-12-17"
+  },
+  {
+    "action": "added",
+    "slug": "sakana-code",
+    "name": "Sakana Code",
+    "date": "2026-12-17"
+  },
+  {
+    "action": "added",
+    "slug": "alibaba-open-guardrail",
+    "name": "Alibaba OpenGuardrail",
+    "date": "2026-12-17"
+  },
+  {
+    "action": "added",
+    "slug": "google-knowledge-compiler",
+    "name": "Google Knowledge Compiler",
+    "date": "2026-12-17"
+  },
+  {
+    "action": "added",
+    "slug": "nvidia-geonemo",
+    "name": "NVIDIA GeoNeMo",
+    "date": "2026-12-17"
+  },
+  {
+    "action": "added",
+    "slug": "aws-codekb",
+    "name": "AWS CodeKB",
+    "date": "2026-12-17"
+  },
+  {
+    "action": "added",
+    "slug": "posthog-tastelab",
+    "name": "PostHog TasteLab",
+    "date": "2026-12-17"
+  },
+  {
+    "action": "added",
+    "slug": "microsoft-waza",
+    "name": "Microsoft Waza",
+    "date": "2026-12-17"
+  },
+  {
+    "action": "added",
+    "slug": "azure-data-api-builder",
+    "name": "Azure Data API Builder",
+    "date": "2026-12-17"
+  },
+  {
+    "action": "added",
+    "slug": "alibaba-skill-up",
+    "name": "Alibaba Skill-Up",
+    "date": "2026-12-17"
+  },
+  {
+    "action": "added",
+    "slug": "google-agentmesh",
+    "name": "Google Agent Mesh",
+    "date": "2026-12-17"
+  },
+  {
+    "action": "added",
+    "slug": "aws-cli-agent-orchestrator",
+    "name": "AWS CLI Agent Orchestrator",
+    "date": "2026-12-17"
+  },
+  {
+    "action": "added",
+    "slug": "azure-devops-mcp",
+    "name": "Azure DevOps MCP Server",
+    "date": "2026-12-17"
+  },
+  {
+    "action": "added",
+    "slug": "agent-lattice",
+    "name": "Agent Lattice",
+    "date": "2026-12-17"
+  },
+  {
+    "action": "added",
+    "slug": "vercel-workflow",
+    "name": "Vercel Workflow",
+    "date": "2026-12-17"
+  },
+  {
+    "action": "added",
+    "slug": "google-mantis",
+    "name": "Google Mantis",
+    "date": "2026-12-17"
+  },
+  {
+    "action": "added",
+    "slug": "github-squad",
+    "name": "GitHub Squad",
+    "date": "2026-12-17"
+  },
+  {
+    "action": "added",
+    "slug": "agentscope-reme",
+    "name": "ReMe",
+    "date": "2026-12-17"
+  },
+  {
+    "action": "added",
+    "slug": "just-bash",
+    "name": "just-bash",
+    "date": "2026-12-17"
+  },
+  {
+    "action": "added",
+    "slug": "microsoft-flint",
+    "name": "Microsoft Flint",
+    "date": "2026-12-17"
+  },
+  {
+    "action": "added",
+    "slug": "nvidia-skillevaluator",
+    "name": "NVIDIA SkillEvaluator",
+    "date": "2026-12-17"
+  },
+  {
+    "action": "added",
+    "slug": "astron-rpa",
+    "name": "Astron RPA",
+    "date": "2026-12-17"
+  },
+  {
+    "action": "added",
+    "slug": "github-agentic-workflows",
+    "name": "GitHub Agentic Workflows",
+    "date": "2026-12-17"
+  },
+  {
+    "action": "added",
+    "slug": "ai-infra-guard",
+    "name": "Tencent AI-Infra-Guard",
+    "date": "2026-12-17"
+  },
+  {
+    "action": "added",
+    "slug": "astron-agent",
+    "name": "Astron Agent",
+    "date": "2026-12-17"
+  },
+  {
+    "action": "added",
+    "slug": "open-swe",
+    "name": "Open SWE",
+    "date": "2026-12-17"
+  },
+  {
+    "action": "added",
+    "slug": "github-copilot-cli",
+    "name": "GitHub Copilot CLI",
+    "date": "2026-12-17"
+  },
+  {
+    "action": "updated",
     "slug": "datadog-llm-observability",
     "name": "Datadog LLM Observability",
     "note": "mcp endpoint moved to datadog-mcp",
@@ -4241,7 +4576,7 @@
   {
     "action": "added",
     "slug": "harness2",
-    "name": "Harness\u00b2",
+    "name": "Harness²",
     "date": "2026-10-31"
   },
   {
@@ -4904,7 +5239,7 @@
     "action": "added",
     "slug": "rival-ads",
     "name": "Rival Ads",
-    "note": "Tracks competitors\u2019 ads on Meta, Google, TikTok and LinkedIn from public ad libraries, and exposes monitors, a",
+    "note": "Tracks competitors’ ads on Meta, Google, TikTok and LinkedIn from public ad libraries, and exposes monitors, a",
     "date": "2026-10-24"
   },
   {
@@ -4939,7 +5274,7 @@
     "action": "added",
     "slug": "clify",
     "name": "Clify",
-    "note": "Calls 135 public websites \u2014 package registries, weather, transit, government and science data \u2014 as typed JSON ",
+    "note": "Calls 135 public websites — package registries, weather, transit, government and science data — as typed JSON ",
     "date": "2026-10-24"
   },
   {
@@ -4953,7 +5288,7 @@
     "action": "added",
     "slug": "founden",
     "name": "Founden",
-    "note": "Builds and deploys a running company from a plain-language prompt \u2014 website, user app with sign-in, and back o",
+    "note": "Builds and deploys a running company from a plain-language prompt — website, user app with sign-in, and back o",
     "date": "2026-10-24"
   },
   {
@@ -4995,7 +5330,7 @@
     "action": "added",
     "slug": "hol-guard",
     "name": "HOL Guard",
-    "note": "Blocks risky AI coding agent actions at runtime on your machine \u2014 shell commands, secret access, MCP servers, ",
+    "note": "Blocks risky AI coding agent actions at runtime on your machine — shell commands, secret access, MCP servers, ",
     "date": "2026-10-24"
   },
   {
@@ -5030,14 +5365,14 @@
     "action": "added",
     "slug": "aitraining-jobs",
     "name": "AITraining.jobs",
-    "note": "Searches open AI-training jobs \u2014 trainers, RLHF evaluators, annotators, domain experts \u2014 collected hourly from",
+    "note": "Searches open AI-training jobs — trainers, RLHF evaluators, annotators, domain experts — collected hourly from",
     "date": "2026-10-24"
   },
   {
     "action": "added",
     "slug": "arvow",
     "name": "Arvow",
-    "note": "AI SEO agents \u2014 REST API (OpenAPI 3.1) + OAuth-gated MCP.",
+    "note": "AI SEO agents — REST API (OpenAPI 3.1) + OAuth-gated MCP.",
     "date": "2026-10-24"
   },
   {
@@ -5065,7 +5400,7 @@
     "action": "added",
     "slug": "sandbox0",
     "name": "Sandbox0",
-    "note": "Managed cloud sandboxes for agent code \u2014 REST API + CLI.",
+    "note": "Managed cloud sandboxes for agent code — REST API + CLI.",
     "date": "2026-10-24"
   },
   {
@@ -8889,7 +9224,7 @@
     "action": "added",
     "slug": "agentswitchboard",
     "name": "Agent Switchboard",
-    "note": "The directory listed itself \u2014 it qualifies: live MCP server, verified endpoints, identifiable provider",
+    "note": "The directory listed itself — it qualifies: live MCP server, verified endpoints, identifiable provider",
     "date": "2026-07-23"
   },
   {
@@ -8903,7 +9238,7 @@
     "action": "removed",
     "slug": "sangria",
     "name": "Sangria",
-    "note": "Product discontinued \u2014 repo deleted",
+    "note": "Product discontinued — repo deleted",
     "date": "2026-07-17"
   },
   {

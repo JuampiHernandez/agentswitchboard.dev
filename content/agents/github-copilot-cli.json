@@ -1,0 +1,54 @@
+{
+  "id": "github-copilot-cli",
+  "name": "GitHub Copilot CLI",
+  "slug": "github-copilot-cli",
+  "description": "Runs GitHub's terminal coding agent directly in your shell to read repositories, edit code, run commands, and handle agentic coding workflows.",
+  "providerName": "GitHub",
+  "providerUrl": "https://github.com",
+  "agentUrl": "https://github.com/github/copilot-cli",
+  "categories": [
+    "code-devtools",
+    "autonomous-agents"
+  ],
+  "tags": [
+    "coding-assistant",
+    "terminal",
+    "terminal-coding-agent",
+    "agentic-coding",
+    "github-copilot",
+    "edit-code"
+  ],
+  "skills": [
+    {
+      "id": "terminal-coding",
+      "name": "Terminal Code Editing",
+      "description": "Reads local repositories, edits source files, and runs shell commands interactively from the command line."
+    },
+    {
+      "id": "github-workflow",
+      "name": "GitHub Workflow Tasks",
+      "description": "Investigates GitHub issues, reviews pull requests, and proposes code fixes directly within a terminal session."
+    }
+  ],
+  "authType": "oauth2",
+  "supportsStreaming": true,
+  "supportsPushNotifications": false,
+  "install": {
+    "type": "brew",
+    "command": "brew install copilot-cli"
+  },
+  "status": "published",
+  "featured": false,
+  "verified": true,
+  "official": true,
+  "tier": "free",
+  "discoveredBy": "manual",
+  "accessMethods": [
+    "cli"
+  ],
+  "createdAt": "2026-12-17T06:28:02.935Z",
+  "updatedAt": "2026-12-17T06:28:02.935Z",
+  "deployment": [
+    "local"
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "id": "agent-lattice",
+  "name": "Agent Lattice",
+  "slug": "agent-lattice",
+  "description": "Maintains a Markdown knowledge graph of your codebase (`lat.md`) from Vercel Labs so coding agents navigate architecture and symbols reliably.",
+  "providerName": "Vercel",
+  "providerUrl": "https://vercel.com",
+  "agentUrl": "https://github.com/vercel-labs/lat.md",
+  "categories": [
+    "code-devtools",
+    "memory-state"
+  ],
+  "tags": [
+    "knowledge-graph",
+    "codebase-context",
+    "markdown",
+    "vercel",
+    "persistent-memory",
+    "cli"
+  ],
+  "skills": [],
+  "authType": "none",
+  "supportsStreaming": false,
+  "supportsPushNotifications": false,
+  "install": {
+    "type": "npm",
+    "command": "npm install -g lat.md"
+  },
+  "status": "published",
+  "featured": false,
+  "verified": true,
+  "official": true,
+  "tier": "free",
+  "discoveredBy": "manual",
+  "accessMethods": [
+    "cli",
+    "mcp"
+  ],
+  "createdAt": "2026-12-17T06:28:03.006Z",
+  "updatedAt": "2026-12-17T06:28:03.006Z",
+  "openSource": true,
+  "license": "MIT",
+  "deployment": [
+    "local"
+  ]
+}

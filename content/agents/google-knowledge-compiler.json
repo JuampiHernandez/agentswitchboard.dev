@@ -1,0 +1,41 @@
+{
+  "id": "google-knowledge-compiler",
+  "name": "Google Knowledge Compiler",
+  "slug": "google-knowledge-compiler",
+  "description": "Compiles PDFs, slide decks, docs, and chat transcripts into a local Markdown knowledge wiki giving coding agents persistent memory across sessions.",
+  "providerName": "Google",
+  "providerUrl": "https://cloud.google.com",
+  "agentUrl": "https://github.com/GoogleCloudPlatform/knowledge-compiler",
+  "categories": [
+    "memory-state",
+    "code-devtools"
+  ],
+  "tags": [
+    "persistent-memory",
+    "knowledge-graph",
+    "document-parsing",
+    "markdown-wiki",
+    "google-cloud",
+    "local-memory"
+  ],
+  "skills": [],
+  "authType": "none",
+  "supportsStreaming": false,
+  "supportsPushNotifications": false,
+  "status": "published",
+  "featured": false,
+  "verified": true,
+  "official": true,
+  "tier": "free",
+  "discoveredBy": "manual",
+  "accessMethods": [
+    "cli"
+  ],
+  "createdAt": "2026-12-17T06:28:03.058Z",
+  "updatedAt": "2026-12-17T06:28:03.058Z",
+  "openSource": true,
+  "license": "Apache-2.0",
+  "deployment": [
+    "local"
+  ]
+}

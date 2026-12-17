@@ -1,0 +1,41 @@
+{
+  "id": "uipath-mcp",
+  "name": "UiPath MCP Server",
+  "slug": "uipath-mcp",
+  "description": "Exposes UiPath Orchestrator RPA automations, queues, and enterprise workflows as callable MCP tools for external AI agents.",
+  "providerName": "UiPath",
+  "providerUrl": "https://www.uipath.com",
+  "agentUrl": "https://docs.uipath.com/agents/automation-cloud/latest/user-guide/mcp-servers",
+  "categories": [
+    "orchestration",
+    "autonomous-agents"
+  ],
+  "tags": [
+    "rpa",
+    "uipath",
+    "workflow-automation",
+    "enterprise-rpa",
+    "hosted-mcp",
+    "integrations"
+  ],
+  "skills": [],
+  "authType": "oauth2",
+  "supportsStreaming": false,
+  "supportsPushNotifications": false,
+  "status": "published",
+  "featured": false,
+  "verified": true,
+  "official": true,
+  "tier": "free",
+  "discoveredBy": "manual",
+  "accessMethods": [
+    "mcp",
+    "api"
+  ],
+  "createdAt": "2026-12-17T06:28:03.089Z",
+  "updatedAt": "2026-12-17T06:28:03.089Z",
+  "openSource": false,
+  "deployment": [
+    "hosted"
+  ]
+}

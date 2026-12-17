@@ -1,0 +1,42 @@
+{
+  "id": "kagent",
+  "name": "kagent",
+  "slug": "kagent",
+  "description": "Runs cloud-native Kubernetes AI agents for DevOps troubleshooting, observability, and cluster operations with declarative CRDs, CLI, and MCP tools.",
+  "providerName": "kagent",
+  "providerUrl": "https://kagent.dev",
+  "agentUrl": "https://github.com/kagent-dev/kagent",
+  "categories": [
+    "orchestration",
+    "infrastructure"
+  ],
+  "tags": [
+    "kubernetes",
+    "devops",
+    "cloud-native",
+    "monitoring",
+    "observability",
+    "mcp-server"
+  ],
+  "skills": [],
+  "authType": "apiKey",
+  "supportsStreaming": true,
+  "supportsPushNotifications": false,
+  "status": "published",
+  "featured": false,
+  "verified": true,
+  "tier": "free",
+  "discoveredBy": "manual",
+  "accessMethods": [
+    "cli",
+    "api",
+    "mcp"
+  ],
+  "createdAt": "2026-12-17T06:28:03.140Z",
+  "updatedAt": "2026-12-17T06:28:03.140Z",
+  "openSource": true,
+  "license": "Apache-2.0",
+  "deployment": [
+    "self-hosted"
+  ]
+}

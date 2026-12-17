@@ -1,0 +1,47 @@
+{
+  "id": "solace-agent-mesh",
+  "name": "Solace Agent Mesh",
+  "slug": "solace-agent-mesh",
+  "description": "Builds, deploys, and monitors event-driven multi-agent systems over A2A and MCP with enterprise message routing from Solace.",
+  "providerName": "Solace",
+  "providerUrl": "https://solace.com",
+  "agentUrl": "https://github.com/SolaceProducts/solace-agent-mesh",
+  "categories": [
+    "orchestration",
+    "infrastructure"
+  ],
+  "tags": [
+    "multi-agent",
+    "event-driven",
+    "a2a",
+    "agent-orchestration",
+    "mcp-server",
+    "solace"
+  ],
+  "skills": [],
+  "authType": "apiKey",
+  "supportsStreaming": true,
+  "supportsPushNotifications": true,
+  "install": {
+    "type": "binary",
+    "command": "curl -fsSL https://raw.githubusercontent.com/SolaceProducts/solace-agent-mesh/main/install/install.sh | sh"
+  },
+  "status": "published",
+  "featured": false,
+  "verified": true,
+  "tier": "free",
+  "discoveredBy": "manual",
+  "accessMethods": [
+    "cli",
+    "api",
+    "mcp"
+  ],
+  "createdAt": "2026-12-17T06:28:03.115Z",
+  "updatedAt": "2026-12-17T06:28:03.115Z",
+  "openSource": false,
+  "license": "BUSL-1.1",
+  "deployment": [
+    "self-hosted",
+    "local"
+  ]
+}

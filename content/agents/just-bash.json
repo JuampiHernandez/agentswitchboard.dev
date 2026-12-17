@@ -1,0 +1,41 @@
+{
+  "id": "just-bash",
+  "name": "just-bash",
+  "slug": "just-bash",
+  "description": "Executes sandboxed Bash commands inside an isolated TypeScript shell runtime built by Vercel Labs so agents run scripts safely without host access.",
+  "providerName": "Vercel",
+  "providerUrl": "https://vercel.com",
+  "agentUrl": "https://github.com/vercel-labs/just-bash",
+  "categories": [
+    "infrastructure",
+    "code-devtools"
+  ],
+  "tags": [
+    "sandbox",
+    "bash",
+    "code-execution",
+    "isolated",
+    "vercel",
+    "typescript"
+  ],
+  "skills": [],
+  "authType": "none",
+  "supportsStreaming": false,
+  "supportsPushNotifications": false,
+  "status": "published",
+  "featured": false,
+  "verified": true,
+  "official": true,
+  "tier": "free",
+  "discoveredBy": "manual",
+  "accessMethods": [
+    "cli",
+    "api"
+  ],
+  "createdAt": "2026-12-17T06:28:02.982Z",
+  "updatedAt": "2026-12-17T06:28:02.982Z",
+  "deployment": [
+    "local",
+    "self-hosted"
+  ]
+}

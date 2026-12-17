@@ -1,0 +1,52 @@
+{
+  "id": "microsoft-flint",
+  "name": "Microsoft Flint",
+  "slug": "microsoft-flint",
+  "description": "Generates expressive data charts from concise specs using Microsoft's visualization language, local `flint-chart-mcp` server, and hosted MCP endpoint.",
+  "providerName": "Microsoft",
+  "providerUrl": "https://www.microsoft.com",
+  "agentUrl": "https://github.com/microsoft/flint-chart",
+  "categories": [
+    "data-analytics",
+    "content-media"
+  ],
+  "tags": [
+    "data-visualization",
+    "charting",
+    "microsoft",
+    "local-mcp",
+    "hosted-mcp",
+    "analytics"
+  ],
+  "skills": [
+    {
+      "id": "render-charts",
+      "name": "Render Data Charts",
+      "description": "Compiles concise Flint chart specifications into publication-ready interactive charts over MCP or CLI."
+    }
+  ],
+  "authType": "none",
+  "supportsStreaming": false,
+  "supportsPushNotifications": false,
+  "mcpCommand": "npx -y flint-chart-mcp",
+  "quickstartUrl": "https://microsoft.github.io/flint-chart/#/mcp",
+  "status": "published",
+  "featured": false,
+  "verified": true,
+  "official": true,
+  "tier": "free",
+  "discoveredBy": "manual",
+  "accessMethods": [
+    "mcp",
+    "cli",
+    "api"
+  ],
+  "createdAt": "2026-12-17T06:28:02.975Z",
+  "updatedAt": "2026-12-17T06:28:02.975Z",
+  "openSource": true,
+  "license": "MIT",
+  "deployment": [
+    "local",
+    "hosted"
+  ]
+}

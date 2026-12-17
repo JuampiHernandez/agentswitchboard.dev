@@ -1,0 +1,49 @@
+{
+  "id": "google-mantis",
+  "name": "Google Mantis",
+  "slug": "google-mantis",
+  "description": "Equips coding agents to autonomously find, reproduce, and patch security vulnerabilities across codebases using Google's modular open-source toolkit.",
+  "providerName": "Google",
+  "providerUrl": "https://about.google",
+  "agentUrl": "https://github.com/google/mantis",
+  "categories": [
+    "code-devtools",
+    "security"
+  ],
+  "tags": [
+    "vulnerability-patching",
+    "security-testing",
+    "code-review",
+    "google",
+    "static-analysis",
+    "exploit-repro"
+  ],
+  "skills": [
+    {
+      "id": "reproduce-and-patch-vulns",
+      "name": "Reproduce and Patch",
+      "description": "Locates security vulnerabilities, builds minimal reproduction tests, and generates verified source patches."
+    }
+  ],
+  "authType": "apiKey",
+  "supportsStreaming": false,
+  "supportsPushNotifications": false,
+  "status": "published",
+  "featured": false,
+  "verified": true,
+  "official": true,
+  "tier": "free",
+  "discoveredBy": "manual",
+  "accessMethods": [
+    "cli",
+    "api"
+  ],
+  "createdAt": "2026-12-17T06:28:02.997Z",
+  "updatedAt": "2026-12-17T06:28:02.997Z",
+  "openSource": true,
+  "license": "Apache-2.0",
+  "deployment": [
+    "local",
+    "self-hosted"
+  ]
+}

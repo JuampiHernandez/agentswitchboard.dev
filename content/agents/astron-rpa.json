@@ -1,0 +1,43 @@
+{
+  "id": "astron-rpa",
+  "name": "Astron RPA",
+  "slug": "astron-rpa",
+  "description": "Automates desktop, browser, and enterprise software workflows with iFlytek's open-source RPA suite exposing CLI and REST API controls for agents.",
+  "providerName": "iFlytek",
+  "providerUrl": "https://www.iflytek.com",
+  "agentUrl": "https://github.com/iflytek/astron-rpa",
+  "categories": [
+    "browser-computer",
+    "orchestration"
+  ],
+  "tags": [
+    "rpa",
+    "desktop-control",
+    "browser-automation",
+    "workflow-automation",
+    "iflytek",
+    "self-hosted"
+  ],
+  "skills": [],
+  "authType": "apiKey",
+  "supportsStreaming": false,
+  "supportsPushNotifications": false,
+  "status": "published",
+  "featured": false,
+  "verified": true,
+  "official": true,
+  "tier": "free",
+  "discoveredBy": "manual",
+  "accessMethods": [
+    "api",
+    "cli"
+  ],
+  "createdAt": "2026-12-17T06:28:02.966Z",
+  "updatedAt": "2026-12-17T06:28:02.966Z",
+  "openSource": true,
+  "license": "Apache-2.0",
+  "deployment": [
+    "self-hosted",
+    "local"
+  ]
+}

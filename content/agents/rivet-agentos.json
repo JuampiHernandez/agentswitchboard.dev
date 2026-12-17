@@ -1,0 +1,47 @@
+{
+  "id": "rivet-agentos",
+  "name": "Rivet AgentOS",
+  "slug": "rivet-agentos",
+  "description": "Runs lightweight, Linux-compatible WebAssembly sandboxes for executing AI agent code and stateful workloads with fast cold starts via SDK and CLI.",
+  "providerName": "Rivet",
+  "providerUrl": "https://rivet.dev",
+  "agentUrl": "https://github.com/rivet-dev/agentos",
+  "categories": [
+    "infrastructure",
+    "autonomous-agents"
+  ],
+  "tags": [
+    "sandbox",
+    "webassembly",
+    "code-execution",
+    "isolated",
+    "agent-runtime",
+    "rivet"
+  ],
+  "skills": [],
+  "authType": "none",
+  "supportsStreaming": true,
+  "supportsPushNotifications": false,
+  "install": {
+    "type": "npm",
+    "command": "npm install @rivet-dev/agentos"
+  },
+  "status": "published",
+  "featured": false,
+  "verified": true,
+  "tier": "free",
+  "discoveredBy": "manual",
+  "accessMethods": [
+    "api",
+    "cli"
+  ],
+  "createdAt": "2026-12-17T06:28:03.103Z",
+  "updatedAt": "2026-12-17T06:28:03.103Z",
+  "openSource": true,
+  "license": "Apache-2.0",
+  "deployment": [
+    "self-hosted",
+    "local",
+    "hosted"
+  ]
+}

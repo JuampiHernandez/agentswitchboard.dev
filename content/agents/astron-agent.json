@@ -1,0 +1,41 @@
+{
+  "id": "astron-agent",
+  "name": "Astron Agent",
+  "slug": "astron-agent",
+  "description": "Builds and orchestrates enterprise agentic workflows with multi-agent coordination, tool calling, and self-hosted REST API deployment from iFlytek.",
+  "providerName": "iFlytek",
+  "providerUrl": "https://www.iflytek.com",
+  "agentUrl": "https://github.com/iflytek/astron-agent",
+  "categories": [
+    "orchestration",
+    "autonomous-agents"
+  ],
+  "tags": [
+    "agent-orchestration",
+    "workflow-automation",
+    "multi-agent",
+    "iflytek",
+    "enterprise-workflows",
+    "self-hosted"
+  ],
+  "skills": [],
+  "authType": "apiKey",
+  "supportsStreaming": true,
+  "supportsPushNotifications": false,
+  "status": "published",
+  "featured": false,
+  "verified": true,
+  "official": true,
+  "tier": "free",
+  "discoveredBy": "manual",
+  "accessMethods": [
+    "api"
+  ],
+  "createdAt": "2026-12-17T06:28:02.950Z",
+  "updatedAt": "2026-12-17T06:28:02.950Z",
+  "openSource": true,
+  "license": "Apache-2.0",
+  "deployment": [
+    "self-hosted"
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "id": "agnes-harness",
+  "name": "Agnes Harness",
+  "slug": "agnes-harness",
+  "description": "Runs a pluggable open-source agent execution harness with structured tool hooks, observability, and CLI controls for forward-deployed engineering workflows.",
+  "providerName": "Agnes AI Labs",
+  "providerUrl": "https://github.com/AgnesAI-Labs",
+  "agentUrl": "https://github.com/AgnesAI-Labs/agnes-harness",
+  "categories": [
+    "orchestration",
+    "autonomous-agents"
+  ],
+  "tags": [
+    "agent-harness",
+    "agent-framework",
+    "workflow-automation",
+    "observability",
+    "cli",
+    "sdk"
+  ],
+  "skills": [],
+  "authType": "apiKey",
+  "supportsStreaming": true,
+  "supportsPushNotifications": false,
+  "status": "published",
+  "featured": false,
+  "verified": true,
+  "tier": "free",
+  "discoveredBy": "manual",
+  "accessMethods": [
+    "api",
+    "cli"
+  ],
+  "createdAt": "2026-12-17T06:28:03.150Z",
+  "updatedAt": "2026-12-17T06:28:03.150Z",
+  "openSource": true,
+  "license": "Apache-2.0",
+  "deployment": [
+    "local",
+    "self-hosted"
+  ]
+}
