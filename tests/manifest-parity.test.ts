@@ -17,6 +17,8 @@ import { GET as bundleRoute } from '@/app/api/bundle/route';
 import { GET as categoriesRoute } from '@/app/api/categories/route';
 import { GET as compareRoute } from '@/app/api/compare/route';
 import { GET as recommendRoute } from '@/app/api/recommend/route';
+import { GET as rolesRoute } from '@/app/api/roles/route';
+import { GET as roleRoute } from '@/app/api/roles/[slug]/route';
 import { GET as stacksRoute } from '@/app/api/stacks/route';
 import { GET as stackRoute } from '@/app/api/stacks/[slug]/route';
 import { GET as tasksRoute } from '@/app/api/tasks/route';
@@ -238,7 +240,7 @@ describe('OpenAPI parity (public/openapi.json <-> runtime REST route outputs)', 
   const responses = ((openapi.components as JsonObject).responses ?? {}) as JsonObject;
   const paths = (openapi.paths ?? {}) as JsonObject;
 
-  it('DecisionAgent and TaskAgent schemas carry no featured or sponsored properties', () => {
+  it('DecisionAgent, TaskAgent, and RoleAgent schemas carry no featured or sponsored properties', () => {
     const decision = resolveSchema(openapi, schemas.DecisionAgent);
     const decisionProps = decision.properties as JsonObject;
     expect(decisionProps).not.toHaveProperty('featured');
@@ -252,6 +254,12 @@ describe('OpenAPI parity (public/openapi.json <-> runtime REST route outputs)', 
     expect(taskAgentProps).not.toHaveProperty('sponsored');
     expect(taskAgentProps).toHaveProperty('authType');
     expect(taskAgentProps).toHaveProperty('why');
+
+    const roleAgent = resolveSchema(openapi, schemas.RoleAgent);
+    const roleAgentProps = roleAgent.properties as JsonObject;
+    expect(roleAgentProps).not.toHaveProperty('featured');
+    expect(roleAgentProps).not.toHaveProperty('sponsored');
+    expect(roleAgentProps).toHaveProperty('authType');
   });
 
   it('documents the 110 req/min rate limit and 429 response on /api/recommend and all REST GET routes', () => {
@@ -269,6 +277,8 @@ describe('OpenAPI parity (public/openapi.json <-> runtime REST route outputs)', 
       '/api/stacks/{slug}',
       '/api/tasks',
       '/api/tasks/{slug}',
+      '/api/roles',
+      '/api/roles/{slug}',
       '/api/compare',
       '/api/bundle',
       '/api/recommend',
@@ -301,6 +311,15 @@ describe('OpenAPI parity (public/openapi.json <-> runtime REST route outputs)', 
         () =>
           taskRoute(req('http://localhost/api/tasks/send-and-read-email', '198.51.102.5'), {
             params: Promise.resolve({ slug: 'send-and-read-email' }),
+          }),
+      ],
+      ['/api/roles', 'RoleList', () => rolesRoute(req('http://localhost/api/roles', '198.51.102.13'))],
+      [
+        '/api/roles/{slug}',
+        'RoleDetail',
+        () =>
+          roleRoute(req('http://localhost/api/roles/authorization', '198.51.102.14'), {
+            params: Promise.resolve({ slug: 'authorization' }),
           }),
       ],
       ['/api/stacks', 'StackList', () => stacksRoute(req('http://localhost/api/stacks', '198.51.102.6'))],
@@ -344,7 +363,9 @@ describe('OpenAPI parity (public/openapi.json <-> runtime REST route outputs)', 
       const errors = validateAgainstOpenApi(openapi, schemas[schemaName], body, label);
       expect(errors, `${label} vs ${schemaName}`).toEqual([]);
 
-      if (['/api/tasks/{slug}', '/api/compare', '/api/agents/{slug}/alternatives', '/api/bundle', '/api/recommend'].includes(label)) {
+      if (
+        ['/api/tasks/{slug}', '/api/roles', '/api/roles/{slug}', '/api/compare', '/api/agents/{slug}/alternatives', '/api/bundle', '/api/recommend'].includes(label)
+      ) {
         expect(JSON.stringify(body), `${label} must be organic`).not.toMatch(
           /"(featured|featuredUntil|sponsored|sponsoredUntil|sponsorLabel|tier)"/
         );

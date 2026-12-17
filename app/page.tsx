@@ -20,11 +20,13 @@ import { recommendDecision } from '@/lib/decide';
 import { organicOrder } from '@/lib/organic';
 import { promotion, today } from '@/lib/promoted';
 import { taskMatches } from '@/lib/search';
+import { getRoles, roleMatches } from '@/lib/roles';
 import { getStacks, stackEntries, stackOfTheWeek } from '@/lib/stacks';
 import { getTasks } from '@/lib/tasks';
 import { homepageHighlights, whatsNewEntries } from '@/lib/whats-new';
 import { formatDay, formatNumber, joinList, pluralize } from '@/lib/utils';
 import { IconCallout } from '@/components/IconCallout';
+import { RoleBlueprint } from '@/components/RoleBlueprint';
 import { StackCallout } from '@/components/StackCallout';
 import { TASK_CHIPS, TaskChips } from '@/components/TaskChips';
 import { RecommendBox } from '@/components/RecommendBox';
@@ -91,6 +93,19 @@ export default async function HomePage() {
   const mcpCount = catalog.filter((a) => (a.accessMethods ?? []).includes('mcp')).length;
   const liveOkCount = catalog.filter((a) => healthMap[a.slug]?.healthStatus === 'ok').length;
   const organicCatalog = organicOrder(catalog);
+  const roleRows = getRoles().map((role) => {
+    const fits = roleMatches(organicCatalog, role);
+    return {
+      role,
+      count: fits.length,
+      officialCount: fits.filter((a) => a.official).length,
+      mcpCount: fits.filter((a) => a.accessMethods.includes('mcp')).length,
+      sampleIcons: fits
+        .filter((a): a is typeof a & { iconUrl: string } => Boolean(a.iconUrl))
+        .slice(0, 4)
+        .map((a) => ({ slug: a.slug, name: a.name, iconUrl: a.iconUrl })),
+    };
+  });
   const iconsByTask = Object.fromEntries(
     tasks.slice(0, TASK_CHIPS).map((task) => [
       task.slug,
@@ -285,6 +300,31 @@ export default async function HomePage() {
             <TaskChips tasks={tasks} from="home" oneRowOnPhones iconsByTask={iconsByTask} />
           </div>
         </section>
+
+        {/* ── Or shop by architectural role (the 9 layers of an agent stack) ── */}
+        {roleRows.length > 0 && (
+          <section aria-labelledby="stack-roles" className="border-b border-[var(--dir-ink)]!">
+            <div className="container-wide py-5">
+              <div className="mb-3 flex flex-wrap items-baseline justify-between gap-2">
+                <div>
+                  <h2 id="stack-roles" className="dir-label text-[15px] font-bold uppercase tracking-[0.12em]">
+                    Or wire your stack by role · 9 layers
+                  </h2>
+                  <p className="text-[15px] text-[var(--dir-muted)]">
+                    Authorization, testing, guardrails, sandboxes, memory, observability, orchestration, agents, and connectors.
+                  </p>
+                </div>
+                <Link
+                  href="/roles"
+                  className="text-[15px] font-extrabold text-[var(--dir-ink)] underline decoration-2 underline-offset-2 hover:bg-[var(--dir-yellow)] hover:text-[var(--dir-on-yellow)] hover:no-underline px-1"
+                >
+                  Open full blueprint →
+                </Link>
+              </div>
+              <RoleBlueprint rows={roleRows} variant="strip" />
+            </div>
+          </section>
+        )}
 
         {/* ── What's new, latest drop, stack of the week, MCP and Grok Bot callouts ── */}
         <section className="pt-5">

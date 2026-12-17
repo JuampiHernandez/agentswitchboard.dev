@@ -20,6 +20,13 @@ import { DROP_INTRO_MAX, groupDrops, type Drop } from '../lib/drops';
 import { HealthFileSchema } from '../lib/health';
 import { registryProblems, vendorsForUrl, type OfficialVendor } from '../lib/official';
 import {
+  ROLE_BLURB_MAX,
+  ROLE_NAME_MAX,
+  ROLE_PROVOCATION_MAX,
+  ROLE_SHORT_MAX,
+  roleProblems,
+} from '../lib/roles';
+import {
   STACK_MAX_ITEMS,
   STACK_MIN_ITEMS,
   STACK_PROMISE_MAX,
@@ -38,6 +45,12 @@ const ICONS = path.resolve(process.cwd(), 'public', 'icons');
 const categories: Category[] = JSON.parse(fs.readFileSync(path.join(CONTENT, 'categories.json'), 'utf8'));
 const validCategorySlugs = new Set<string>(categories.map((c) => c.slug));
 const categoryBySlug = new Map(categories.map((c) => [c.slug, c]));
+const rolesFilePath = path.join(CONTENT, 'roles.json');
+const validRoleSlugs = new Set<string>(
+  fs.existsSync(rolesFilePath)
+    ? (JSON.parse(fs.readFileSync(rolesFilePath, 'utf8')) as { slug: string }[]).map((r) => r.slug)
+    : []
+);
 
 const GENERIC_TAGS = new Set(['ai', 'tool', 'tools', 'automation', 'agent', 'agents']);
 const SLUG = /^[a-z0-9]+(-[a-z0-9]+)*$/;
@@ -71,6 +84,11 @@ const AgentSchema = z
       .array(z.string().refine((s) => validCategorySlugs.has(s), (s) => ({ message: `unknown category "${s}"` })))
       .min(1)
       .max(3),
+    roles: z
+      .array(z.string().refine((s) => validRoleSlugs.has(s), (s) => ({ message: `unknown role "${s}"` })))
+      .min(1)
+      .max(3)
+      .optional(),
     tags: z.array(
       z
         .string()
@@ -193,6 +211,22 @@ const TaskSchema = z
       .array(z.string().min(2).regex(/^[^A-Z]+$/, 'keywords are lowercase'))
       .min(TASK_MIN_KEYWORDS)
       .max(TASK_MAX_KEYWORDS),
+  })
+  .strict();
+
+const RoleSchema = z
+  .object({
+    slug: z.string().regex(SLUG, 'slug must be kebab-case'),
+    number: z.string().regex(/^\d{2}$/, 'number must be a two-digit layer index like "01"'),
+    name: z.string().min(1).max(ROLE_NAME_MAX),
+    shortName: z.string().min(1).max(ROLE_SHORT_MAX),
+    provocation: z.string().min(1).max(ROLE_PROVOCATION_MAX),
+    blurb: z.string().min(1).max(ROLE_BLURB_MAX),
+    categories: z.array(
+      z.string().refine((s) => validCategorySlugs.has(s), (s) => ({ message: `unknown category "${s}"` }))
+    ),
+    keywords: z.array(z.string().min(2).regex(/^[^A-Z]+$/, 'keywords are lowercase')).min(3),
+    minScore: z.number().int().min(1).max(10),
   })
   .strict();
 
@@ -329,6 +363,32 @@ function checkTasks(published: Agent[]): { tasks: number; errors: number } {
   const problems = taskProblems(result.data, published);
   for (const problem of problems) console.log(`❌ content/tasks.json: ${problem}`);
   return { tasks: result.data.length, errors: problems.length };
+}
+
+/**
+ * content/roles.json (lib/roles.ts): each architectural role's shape, then
+ * roleProblems against the published listings and categories.
+ */
+function checkRoles(published: Agent[]): { roles: number; errors: number } {
+  const file = path.join(CONTENT, 'roles.json');
+  if (!fs.existsSync(file)) return { roles: 0, errors: 0 };
+  let raw: unknown;
+  try {
+    raw = JSON.parse(fs.readFileSync(file, 'utf8'));
+  } catch (e) {
+    console.log(`❌ content/roles.json: invalid JSON — ${(e as Error).message}`);
+    return { roles: 0, errors: 1 };
+  }
+  const result = z.array(RoleSchema).safeParse(raw);
+  if (!result.success) {
+    for (const issue of result.error.issues) {
+      console.log(`❌ content/roles.json: ${issue.path.join('.')}: ${issue.message}`);
+    }
+    return { roles: 0, errors: result.error.issues.length };
+  }
+  const problems = roleProblems(result.data, published, validCategorySlugs);
+  for (const problem of problems) console.log(`❌ content/roles.json: ${problem}`);
+  return { roles: result.data.length, errors: problems.length };
 }
 
 /**
@@ -638,6 +698,8 @@ function main() {
   errors += stacks.errors;
   const tasks = checkTasks(listings);
   errors += tasks.errors;
+  const roles = checkRoles(listings);
+  errors += roles.errors;
   const comparisons = checkComparisons(listings, slugs);
   errors += comparisons.errors;
   const iconless = [...published].filter((s) => !icons.slugs.has(s)).sort();
@@ -650,7 +712,7 @@ function main() {
 
   if (errors === 0) {
     console.log(
-      `✅ content valid: ${files.length} agents (${flagged} official, ${official.vendors.length} vendors), ${validCategorySlugs.size} categories, ${icons.slugs.size} icons, ${health.count} health records, ${drops.drops.length} drops, ${stacks.stacks} stacks, ${tasks.tasks} tasks, ${comparisons.comparisons} comparisons, 0 violations`
+      `✅ content valid: ${files.length} agents (${flagged} official, ${official.vendors.length} vendors), ${validCategorySlugs.size} categories, ${icons.slugs.size} icons, ${health.count} health records, ${drops.drops.length} drops, ${stacks.stacks} stacks, ${tasks.tasks} tasks, ${roles.roles} roles, ${comparisons.comparisons} comparisons, 0 violations`
     );
   } else {
     console.log(`\n❌ ${errors} violation(s) across content/ — fix before merging.`);

@@ -24,6 +24,7 @@ import { AccessMethodFilter } from '@/components/AccessMethodFilter';
 import { CatalogFilters } from '@/components/CatalogFilters';
 import { NoResults, NoResultsText } from '@/components/NoResults';
 import { SortSelect } from '@/components/SortSelect';
+import { RoleBanner } from '@/components/RoleBanner';
 import { TaskBanner } from '@/components/TaskBanner';
 import { promotion } from '@/lib/promoted';
 import { TaskChips } from '@/components/TaskChips';
@@ -32,6 +33,7 @@ import type { Metadata, ResolvingMetadata } from 'next';
 import { headers } from 'next/headers';
 import { logZeroResults } from '@/lib/leads';
 import { pageMetadata } from '@/lib/metadata';
+import { getRole, getRoles, roleExplanation } from '@/lib/roles';
 import { getTask, getTasks, taskExplanation, taskTitle } from '@/lib/tasks';
 
 /** Query values as Next passes them: a repeated key (?q=a&q=b) arrives as an array. */
@@ -44,20 +46,23 @@ function firstValues(raw: RawParams): Record<string, string | undefined> {
 
 /** A ?task= slug, any case; an unknown one is no task, so a stale link still lists everything. */
 const taskOf = (raw: string | undefined) => (raw ? getTask(raw.trim().toLowerCase()) : null);
+/** A ?role= slug, any case; an unknown one is no role, so a stale link still lists everything. */
+const roleOf = (raw: string | undefined) => (raw ? getRole(raw.trim().toLowerCase()) : null);
 
 export async function generateMetadata({
   searchParams,
 }: {
   searchParams: Promise<RawParams>;
 }, parent: ResolvingMetadata): Promise<Metadata> {
-  const { q: rawQ, task: taskParam } = firstValues(await searchParams);
+  const { q: rawQ, task: taskParam, role: roleParam } = firstValues(await searchParams);
   const q = clampQuery(rawQ);
   const task = taskOf(taskParam);
+  const role = roleOf(roleParam);
   return pageMetadata(
     {
-      title: q ? `"${q}" — Search Results` : task ? taskTitle(task) : 'Browse Agents',
+      title: q ? `"${q}" — Search Results` : task ? taskTitle(task) : role ? `${role.name} — Browse` : 'Browse Agents',
       description:
-        'Search and filter the full directory of AI agents, MCP servers and agent tools by category, access method (MCP, API, CLI or browser extension) and official vendor.',
+        'Search and filter the full directory of AI agents, MCP servers and agent tools by architectural role, category, access method (MCP, API, CLI or browser extension) and official vendor.',
       // Self-referencing canonical without query params — filtered/search
       // views canonicalize to the clean browse URL.
       path: '/browse',
@@ -71,9 +76,11 @@ export default async function BrowsePage({
 }: {
   searchParams: Promise<RawParams>;
 }) {
-  const { q, task: taskParam, access, category, official, vendor, verified, auth, sort, page } = firstValues(await searchParams);
+  const { q, task: taskParam, role: roleParam, access, category, official, vendor, verified, auth, sort, page } = firstValues(await searchParams);
   const query = clampQuery(q);
   const task = taskOf(taskParam);
+  const role = roleOf(roleParam);
+  const allRoles = getRoles();
   // Same parsing as /api/agents: aliases map to their method and unknown values
   // are dropped, so a stale or mistyped link never empties the directory.
   const accessFilters = normalizeAccessMethods(access?.split(',') ?? []);
@@ -93,6 +100,7 @@ export default async function BrowsePage({
   const state: BrowseState = {
     query,
     task: task ?? undefined,
+    role: role ?? undefined,
     category: categoryFilter,
     official: parseFlag(official),
     vendor: vendorFilter,
@@ -126,10 +134,17 @@ export default async function BrowsePage({
   if (authFilter.length === 1 && authFilter[0] === 'none') applied.add('no-auth');
   const breakdown = resultBreakdown(agents, applied);
   const categoryName = (slug: string) => categories.find((c) => c.slug === slug)?.name ?? slug;
-  const counted = query ? ' matched' : task ? ` ${agents.length === 1 ? 'fits' : 'fit'} this task` : ' listed';
+  const counted = query
+    ? ' matched'
+    : task
+      ? ` ${agents.length === 1 ? 'fits' : 'fit'} this task`
+      : role
+        ? ` in ${role.shortName}`
+        : ' listed';
   const withoutTask = browseStateHref({ ...state, task: undefined }, sortOrder);
+  const withoutRole = browseStateHref({ ...state, role: undefined }, sortOrder);
   const unfiltered =
-    !query && !task && !categoryFilter && !officialOnly && !verifiedOnly && authFilter.length === 0 && accessFilters.length === 0;
+    !query && !task && !role && !categoryFilter && !officialOnly && !verifiedOnly && authFilter.length === 0 && accessFilters.length === 0;
   const results = (
     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-10">
       {shown.items.map((agent) => (
@@ -207,11 +222,20 @@ export default async function BrowsePage({
           />
         )}
 
-        {/* Official, category, and access method filters */}
+        {role && (
+          <RoleBanner
+            role={role}
+            explanation={roleExplanation(role, categoryName)}
+            removeHref={withoutRole}
+          />
+        )}
+
+        {/* Official, role, category, and access method filters */}
         <div className="mb-6 flex flex-wrap items-center gap-2">
           <Suspense>
             <CatalogFilters
               categories={categories.map((c) => ({ slug: c.slug, name: c.name }))}
+              roles={allRoles.map((r) => ({ slug: r.slug, number: r.number, name: r.name }))}
               vendorName={vendorName}
             />
             <span className="hidden sm:block w-[3px] h-8 bg-[var(--dir-ink)] mx-1" aria-hidden />
@@ -235,7 +259,7 @@ export default async function BrowsePage({
             )}
             <div className="sm:ml-auto">
               <Suspense>
-                <SortSelect hasQuery={!!query || !!task} />
+                <SortSelect hasQuery={!!query || !!task || !!role} />
               </Suspense>
             </div>
           </div>
@@ -258,7 +282,12 @@ export default async function BrowsePage({
             state={state}
             recovery={recovery}
             sort={sortOrder}
-            names={{ task: task?.label, category: categories.find((c) => c.slug === categoryFilter)?.name, vendor: vendorName }}
+            names={{
+              task: task?.label,
+              role: role?.name,
+              category: categories.find((c) => c.slug === categoryFilter)?.name,
+              vendor: vendorName,
+            }}
           />
         )}
       </div>
@@ -277,8 +306,9 @@ export default async function BrowsePage({
               {query ? `search: "${query}"` : '/browse'}
             </div>
             <div className="agent-dim text-xs">
-              {agents.length} agent{agents.length !== 1 ? 's' : ''}{query ? ' matched' : task ? ` ${agents.length === 1 ? 'fits' : 'fit'} the task` : ' indexed'}
+              {agents.length} agent{agents.length !== 1 ? 's' : ''}{query ? ' matched' : task ? ` ${agents.length === 1 ? 'fits' : 'fit'} the task` : role ? ` in role ${role.slug}` : ' indexed'}
               {task && ` · task: ${task.slug}`}
+              {role && ` · role: ${role.slug}`}
               {categoryFilter && ` · category: ${categoryFilter}`}
               {officialOnly && ` · official${vendorFilter ? `: ${vendorFilter}` : ''}`}
               {verifiedOnly && ' · verified'}

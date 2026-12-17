@@ -5,6 +5,7 @@ import { curatedComparisons } from '@/lib/compare';
 import { getDropSchedule } from '@/lib/drops';
 import { isFeaturedLive } from '@/lib/promoted';
 import { alternativesPage } from '@/lib/related';
+import { getRoles, roleMatches } from '@/lib/roles';
 import { taskMatches } from '@/lib/search';
 import { getStacks, stackEntries } from '@/lib/stacks';
 import { getTasks } from '@/lib/tasks';
@@ -34,6 +35,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     lastModified: newest([stack.week, ...stackEntries(stack, agents).map((e) => changed(e.agent))]),
   }));
   const tasks = getTasks().map((task) => ({ task, lastModified: newest(taskMatches(agents, task).map(changed)) }));
+  const roles = getRoles().map((role) => ({ role, lastModified: newest(roleMatches(agents, role).map(changed)) }));
   // Only the curated comparisons: any other /compare link is left out of search.
   const comparisons = curatedComparisons(agents).map((comparison) => ({
     comparison,
@@ -49,6 +51,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const staticPages: MetadataRoute.Sitemap = [
     { url: base, lastModified: newest([catalog, released, dropped]), changeFrequency: 'daily', priority: 1.0 },
     { url: `${base}/browse`, lastModified: catalog, changeFrequency: 'daily', priority: 0.9 },
+    { url: `${base}/roles`, lastModified: newest(roles.map((r) => r.lastModified)), changeFrequency: 'weekly', priority: 0.85 },
     { url: `${base}/categories`, lastModified: catalog, changeFrequency: 'weekly', priority: 0.8 },
     { url: `${base}/changelog`, lastModified: newest([released, logged]), changeFrequency: 'weekly', priority: 0.6 },
     { url: `${base}/whats-new`, lastModified: released, changeFrequency: 'weekly', priority: 0.7 },
@@ -123,6 +126,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.7,
   }));
 
+  const rolePages: MetadataRoute.Sitemap = roles.map(({ role, lastModified }) => ({
+    url: `${base}/roles/${role.slug}`,
+    lastModified,
+    changeFrequency: 'weekly' as const,
+    priority: 0.8,
+  }));
+
   const comparisonPages: MetadataRoute.Sitemap = comparisons.map(({ comparison, lastModified }) => ({
     url: `${base}/compare/${comparison.slug}`,
     lastModified,
@@ -132,6 +142,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   return [
     ...staticPages,
+    ...rolePages,
     ...agentPages,
     ...alternativesPages,
     ...categoryPages,

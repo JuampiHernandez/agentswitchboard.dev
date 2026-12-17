@@ -9,6 +9,7 @@ const footerLinks = [
     title: 'Directory',
     links: [
       { href: '/browse', label: 'Browse Agents' },
+      { href: '/roles', label: 'Stack Roles' },
       { href: '/categories', label: 'Categories' },
       { href: '/tasks', label: 'Tasks' },
       { href: '/drops', label: 'Weekly Drops' },

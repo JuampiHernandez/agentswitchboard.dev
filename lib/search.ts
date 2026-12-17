@@ -1,5 +1,6 @@
 import { organicOrder } from './organic';
 import { promotedFirst } from './promoted';
+import { roleMatches, type RoleQuery } from './role-match';
 import { stem, stemEqual } from './task-match';
 import type { Agent } from './types';
 
@@ -171,6 +172,8 @@ export interface BrowseState {
   query: string;
   /** ?task=<slug>, resolved. An unknown slug is no task. */
   task?: TaskQuery;
+  /** ?role=<slug>, resolved. An unknown slug is no role. */
+  role?: RoleQuery;
   category: string;
   /** ?official=1. A vendor implies it without it. */
   official: boolean;
@@ -181,15 +184,21 @@ export interface BrowseState {
 }
 
 /**
- * The listings a /browse view shows, before sorting. A task picks its
+ * The listings a /browse view shows, before sorting. A task or role picks its
  * listings from all of `agents` before the filters apply, so a filter keeps
- * the same listings the breakdown line counted for it. A task lists its
+ * the same listings the breakdown line counted for it. A task or role lists its
  * Featured and Sponsored fits first, then the rest by fit in organic order
- * (lib/promoted.ts), as its task page does; without a task the catalog's
+ * (lib/promoted.ts), as its dedicated page does; without either, the catalog's
  * order stands. `day` (YYYY-MM-DD) decides which Featured placements are live.
  */
 export function browseMatches(agents: Agent[], state: BrowseState, day?: string): Agent[] {
-  const fits = state.task ? promotedFirst(taskMatches(organicOrder(agents), state.task), day) : agents;
+  let fits = agents;
+  if (state.task) {
+    fits = promotedFirst(taskMatches(organicOrder(fits), state.task), day);
+  }
+  if (state.role) {
+    fits = promotedFirst(roleMatches(organicOrder(fits), state.role), day);
+  }
   const narrowed = filterAgents(fits, {
     category: state.category,
     official: state.official || !!state.vendor,
@@ -204,6 +213,7 @@ export function browseMatches(agents: Agent[], state: BrowseState, day?: string)
 export function browseStateHref(state: BrowseState, sort: SortOrder = 'relevance', page = 1): string {
   const params = new URLSearchParams();
   if (state.task) params.set('task', state.task.slug);
+  if (state.role) params.set('role', state.role.slug);
   if (state.query) params.set('q', state.query);
   if (state.category) params.set('category', state.category);
   if (state.official) params.set('official', '1');

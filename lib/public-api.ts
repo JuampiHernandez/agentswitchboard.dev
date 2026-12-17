@@ -8,6 +8,7 @@
  * modules that read files.
  */
 
+import type { Role } from './roles';
 import type { Stack, StackEntry } from './stacks';
 import type { Task } from './tasks';
 import type { Agent, Category } from './types';
@@ -330,3 +331,36 @@ export function detailTask(
     stacks: stacks.map((s) => s.slug),
   };
 }
+
+export function unknownRoleMessage(slug: string): string {
+  return `No role with slug "${slug}". GET /api/roles lists every role.`;
+}
+
+/** One architectural role for GET /api/roles (100% organic). */
+export function summarizeRole(role: Role, fits: Agent[]) {
+  return {
+    slug: role.slug,
+    number: role.number,
+    name: role.name,
+    shortName: role.shortName,
+    provocation: role.provocation,
+    blurb: role.blurb,
+    count: fits.length,
+    official: fits.filter((a) => a.official).length,
+    mcp: fits.filter((a) => a.accessMethods.includes('mcp')).length,
+    url: `${BASE_URL}/roles/${role.slug}`,
+    browseUrl: `${BASE_URL}/browse?role=${role.slug}`,
+    agentsUrl: `${BASE_URL}/api/agents?role=${role.slug}`,
+  };
+}
+
+/** One architectural role for GET /api/roles/{slug} (100% organic, zero placement fields). */
+export function detailRole(role: Role, fits: Agent[], relatedTasks: Task[], stacks: Stack[]) {
+  return {
+    ...summarizeRole(role, fits),
+    agents: fits.map((agent) => ({ ...organicAgentSummary(agent), authType: agent.authType })),
+    relatedTasks: relatedTasks.map((t) => t.slug),
+    stacks: stacks.map((s) => s.slug),
+  };
+}
+

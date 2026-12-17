@@ -30,7 +30,7 @@
       "get": {
         "operationId": "searchAgents",
         "summary": "Search published agents",
-        "description": "Relevance-ranked search over name, description, skills, categories, tags, and provider. Empty `q` lists published agents in catalog order: featured first, then A→Z. With `q`, results are ranked by relevance and equal scores keep that featured-first order. `sort` can order them by newest, most skills, or name instead. Filter by task, category slug, access methods, `official`, `verified`, `auth`, and/or `since` (when a listing was added). With a `task` and no `q`, results are best fit first. Paginate with `total` + `offset` + `limit`, `page`, or by following `next`. A page holds at most 50 listings; for bulk work, read the /agents.json index and the /catalog pages it links.",
+        "description": "Relevance-ranked search over name, description, skills, categories, tags, and provider. Empty `q` lists published agents in catalog order: featured first, then A→Z. With `q`, results are ranked by relevance and equal scores keep that featured-first order. `sort` can order them by newest, most skills, or name instead. Filter by task, architectural role, category slug, access methods, `official`, `verified`, `auth`, and/or `since` (when a listing was added). With a `task` or `role` and no `q`, results are best fit first (organic). Paginate with `total` + `offset` + `limit`, `page`, or by following `next`. A page holds at most 50 listings; for bulk work, read the /agents.json index and the /catalog pages it links.",
         "tags": ["catalog"],
         "parameters": [
           {
@@ -46,6 +46,13 @@
             "required": false,
             "description": "Task slug from GET /api/tasks, e.g. `query-a-database`: keeps only the listings that do that job, best fit first. Case-insensitive. An unknown slug returns 400 with `error: \"unknown_task\"`.",
             "schema": { "type": "string", "examples": ["query-a-database", "transcribe-audio"] }
+          },
+          {
+            "name": "role",
+            "in": "query",
+            "required": false,
+            "description": "Architectural stack role slug from GET /api/roles, e.g. `authorization` or `testing`: keeps only the listings in that stack layer, best fit first (organic). Case-insensitive. An unknown slug returns 400 with `error: \"unknown_role\"`.",
+            "schema": { "type": "string", "examples": ["authorization", "testing"] }
           },
           {
             "name": "category",
@@ -93,7 +100,7 @@
             "name": "sort",
             "in": "query",
             "required": false,
-            "description": "Result order. `relevance` (default): with `q`, best match first; without, best fit first for a `task`, else featured first, then A→Z. `newest`: most recently added first. `skills`: most skills first. `name`: A→Z. Ties keep the default order. Unknown values mean `relevance`.",
+            "description": "Result order. `relevance` (default): with `q`, best match first; without, best fit first for a `task` or `role`, else featured first, then A→Z. `newest`: most recently added first. `skills`: most skills first. `name`: A→Z. Ties keep the default order. Unknown values mean `relevance`.",
             "schema": { "type": "string", "enum": ["relevance", "newest", "skills", "name"], "default": "relevance" }
           },
           {
@@ -162,7 +169,7 @@
             }
           },
           "400": {
-            "description": "`task` is not a task slug from GET /api/tasks (`error: \"unknown_task\"`), or `since` is neither a date nor a number of days (`error: \"invalid_since\"`).",
+            "description": "`task` is not a task slug from GET /api/tasks (`error: \"unknown_task\"`), `role` is not a role slug from GET /api/roles (`error: \"unknown_role\"`), or `since` is neither a date nor a number of days (`error: \"invalid_since\"`).",
             "content": {
               "application/json": {
                 "schema": { "$ref": "#/components/schemas/Error" }
@@ -378,6 +385,61 @@
           },
           "404": {
             "description": "No task with that slug.",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/Error" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/roles": {
+      "get": {
+        "operationId": "listRoles",
+        "summary": "List architectural stack roles",
+        "description": "The 9 architectural layers of a production AI agent stack (Authorization, Testing & Evals, Guardrails, Sandboxes, Memory, Observability, Orchestration, Autonomous & Coding Agents, and Connectors), each with live published, official, and MCP counts (100% organic). Use a role's `slug` as the `role` parameter on searchAgents, or call getRole for its full organic listing list.",
+        "tags": ["catalog"],
+        "responses": {
+          "429": { "$ref": "#/components/responses/RateLimited" },
+          "200": {
+            "description": "Every architectural stack role in layer order (01–09).",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/RoleList" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/roles/{slug}": {
+      "get": {
+        "operationId": "getRole",
+        "summary": "Get one architectural stack role by slug",
+        "description": "One architectural stack role with every listing in that layer, best fit first (100% organic: no `featured` or `sponsored` boost or fields), plus related task slugs and stack slugs. Use a `slug` returned by listRoles. Unknown slugs return 404.",
+        "tags": ["catalog"],
+        "parameters": [
+          {
+            "name": "slug",
+            "in": "path",
+            "required": true,
+            "description": "Stable role identifier, e.g. `authorization` or `testing`.",
+            "schema": { "type": "string", "examples": ["authorization", "testing"] }
+          }
+        ],
+        "responses": {
+          "429": { "$ref": "#/components/responses/RateLimited" },
+          "200": {
+            "description": "The architectural role and its organic listings.",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/RoleDetail" }
+              }
+            }
+          },
+          "404": {
+            "description": "No role with that slug (`error: \"unknown_role\"`).",
             "content": {
               "application/json": {
                 "schema": { "$ref": "#/components/schemas/Error" }
@@ -1066,6 +1128,78 @@
               "why": {
                 "type": ["string", "null"],
                 "description": "The listing's own skill that does the job; null when it fits by its name, description or tags."
+              }
+            }
+          }
+        ]
+      },
+      "RoleList": {
+        "type": "object",
+        "required": ["total", "roles"],
+        "properties": {
+          "total": { "type": "integer" },
+          "roles": {
+            "type": "array",
+            "items": { "$ref": "#/components/schemas/Role" }
+          }
+        }
+      },
+      "Role": {
+        "type": "object",
+        "required": ["slug", "number", "name", "shortName", "provocation", "blurb", "count", "official", "mcp", "url", "browseUrl", "agentsUrl"],
+        "properties": {
+          "slug": { "type": "string", "description": "Stable identifier. Pass as `role` to GET /api/agents, or to GET /api/roles/{slug}." },
+          "number": { "type": "string", "description": "Two-digit architectural stack layer index (01–09)." },
+          "name": { "type": "string", "description": "Full layer name, e.g. \"Authorization & Identity\"." },
+          "shortName": { "type": "string", "description": "Compact chip label, e.g. \"Auth & Identity\"." },
+          "provocation": { "type": "string", "description": "One-line architectural thesis for why this layer exists." },
+          "blurb": { "type": "string", "description": "Plain description of what tools in this layer do." },
+          "count": { "type": "integer", "description": "How many published listings fit this architectural role." },
+          "official": { "type": "integer", "description": "How many of those are first-party official vendor listings." },
+          "mcp": { "type": "integer", "description": "How many of those expose an MCP server." },
+          "url": { "type": "string", "format": "uri", "description": "Human architectural role page on Agent Switchboard." },
+          "browseUrl": { "type": "string", "format": "uri", "description": "/browse filtered to the role, where more filters can be added." },
+          "agentsUrl": { "type": "string", "format": "uri", "description": "GET /api/agents filtered to the role." }
+        }
+      },
+      "RoleDetail": {
+        "allOf": [
+          { "$ref": "#/components/schemas/Role" },
+          {
+            "type": "object",
+            "required": ["agents", "relatedTasks", "stacks"],
+            "properties": {
+              "agents": {
+                "type": "array",
+                "description": "Every listing that fits this architectural role, best fit first (organic).",
+                "items": { "$ref": "#/components/schemas/RoleAgent" }
+              },
+              "relatedTasks": {
+                "type": "array",
+                "items": { "type": "string" },
+                "description": "Slugs of tasks whose listings overlap strongly with this role."
+              },
+              "stacks": {
+                "type": "array",
+                "items": { "type": "string" },
+                "description": "Slugs of stacks that include listings in this role."
+              }
+            }
+          }
+        ]
+      },
+      "RoleAgent": {
+        "description": "An organic listing in an architectural role (no `featured` or `sponsored` fields), with its auth type.",
+        "allOf": [
+          { "$ref": "#/components/schemas/OrganicAgentSummary" },
+          {
+            "type": "object",
+            "required": ["authType"],
+            "properties": {
+              "authType": {
+                "type": "string",
+                "enum": ["apiKey", "oauth2", "bearer", "none"],
+                "description": "How the listed product authenticates. Not used by this API."
               }
             }
           }

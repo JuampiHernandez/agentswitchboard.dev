@@ -46,6 +46,7 @@ import {
   sortAgents,
   taskMatches,
 } from '@/lib/search';
+import { getRole, roleMatches } from '@/lib/roles';
 import { getTask } from '@/lib/tasks';
 import { logZeroResults } from '@/lib/leads';
 import { logConsumer } from '@/lib/log';
@@ -56,6 +57,7 @@ import {
   normalizeAccessMethods,
   normalizeAuthTypes,
   summarizeAgent,
+  unknownRoleMessage,
   unknownTaskMessage,
   clampInt,
   DEFAULT_LIMIT,
@@ -81,6 +83,7 @@ export async function GET(req: Request): Promise<Response> {
   const { searchParams } = new URL(req.url);
   const q = clampQuery(searchParams.get('q'));
   const taskSlug = (searchParams.get('task') ?? '').trim().toLowerCase();
+  const roleSlug = (searchParams.get('role') ?? '').trim().toLowerCase();
   const category = (searchParams.get('category') ?? '').trim();
   const official = parseFlag(searchParams.get('official'));
   // Known access methods only (aliases such as `extension` mapped to their
@@ -100,6 +103,7 @@ export async function GET(req: Request): Promise<Response> {
   logConsumer('/api/agents', req, {
     q,
     task: taskSlug || undefined,
+    role: roleSlug || undefined,
     category,
     access: access.join('+') || undefined,
     official: official || undefined,
@@ -113,14 +117,20 @@ export async function GET(req: Request): Promise<Response> {
   if (taskSlug && !task) {
     return jsonResponse({ error: 'unknown_task', message: unknownTaskMessage(taskSlug) }, 400);
   }
+  const role = roleSlug ? getRole(roleSlug) : null;
+  if (roleSlug && !role) {
+    return jsonResponse({ error: 'unknown_role', message: unknownRoleMessage(roleSlug) }, 400);
+  }
   if (sinceRaw && !since) {
     return jsonResponse({ error: 'invalid_since', message: invalidSinceMessage(sinceRaw) }, 400);
   }
 
   const everyAgent = await getEveryAgent();
-  // A task ranks on fit alone, as GET /api/tasks/<slug> does.
-  const catalog = task || wantsOrganic(searchParams) ? organicOrder(everyAgent) : everyAgent;
-  const agents = filterAgents(task ? taskMatches(catalog, task) : catalog, {
+  // A task or role ranks on fit alone, as GET /api/tasks/<slug> and GET /api/roles/<slug> do.
+  let pool = task || role || wantsOrganic(searchParams) ? organicOrder(everyAgent) : everyAgent;
+  if (task) pool = taskMatches(pool, task);
+  if (role) pool = roleMatches(pool, role);
+  const agents = filterAgents(pool, {
     category,
     official,
     verified,
