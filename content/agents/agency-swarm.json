@@ -1,0 +1,41 @@
+{
+  "id": "agency-swarm",
+  "name": "Agency Swarm",
+  "slug": "agency-swarm",
+  "description": "Orchestrates customizable multi-agent teams in Python with typed tool schemas, deterministic communication flows, and structured handoffs.",
+  "providerName": "VRSEN",
+  "providerUrl": "https://agency-swarm.ai",
+  "agentUrl": "https://github.com/VRSEN/agency-swarm",
+  "categories": [
+    "orchestration",
+    "autonomous-agents"
+  ],
+  "tags": [
+    "multi-agent",
+    "agent-framework",
+    "agent-orchestration",
+    "python-sdk",
+    "crew",
+    "handoffs"
+  ],
+  "skills": [],
+  "authType": "apiKey",
+  "supportsStreaming": true,
+  "supportsPushNotifications": false,
+  "status": "published",
+  "featured": false,
+  "verified": true,
+  "tier": "free",
+  "discoveredBy": "manual",
+  "accessMethods": [
+    "api"
+  ],
+  "createdAt": "2026-12-17T06:28:03.155Z",
+  "updatedAt": "2026-12-17T06:28:03.155Z",
+  "openSource": true,
+  "license": "MIT",
+  "deployment": [
+    "local",
+    "self-hosted"
+  ]
+}

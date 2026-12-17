@@ -1,0 +1,49 @@
+{
+  "id": "executor-sh",
+  "name": "Executor",
+  "slug": "executor-sh",
+  "description": "Lets AI agents call OpenAPI, MCP, GraphQL, and custom JavaScript functions inside a secure execution environment via CLI or hosted MCP.",
+  "providerName": "Useful Software Co",
+  "providerUrl": "https://executor.sh",
+  "agentUrl": "https://github.com/UsefulSoftwareCo/executor",
+  "categories": [
+    "infrastructure",
+    "code-devtools"
+  ],
+  "tags": [
+    "openapi",
+    "graphql",
+    "mcp-gateway",
+    "sandbox",
+    "code-execution",
+    "tool-calling"
+  ],
+  "skills": [],
+  "authType": "apiKey",
+  "supportsStreaming": false,
+  "supportsPushNotifications": false,
+  "mcpEndpoint": "https://mcp.executor.sh/mcp",
+  "install": {
+    "type": "binary",
+    "command": "curl -fsSL https://executor.sh/docs/install.sh | sh"
+  },
+  "status": "published",
+  "featured": false,
+  "verified": true,
+  "tier": "free",
+  "discoveredBy": "manual",
+  "accessMethods": [
+    "cli",
+    "mcp",
+    "api"
+  ],
+  "createdAt": "2026-12-17T06:28:03.120Z",
+  "updatedAt": "2026-12-17T06:28:03.120Z",
+  "openSource": true,
+  "license": "MIT",
+  "deployment": [
+    "hosted",
+    "local",
+    "self-hosted"
+  ]
+}

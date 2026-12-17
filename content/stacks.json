@@ -1,15 +1,58 @@
 [
   {
+    "slug": "agentic-dev-workflow-stack",
+    "title": "Run an end-to-end agentic engineering workflow",
+    "promise": "Code in the terminal, wire up DevOps and web browsing over MCP, run agents in isolated sandboxes, and benchmark every skill.",
+    "week": "2026-12-17",
+    "items": [
+      {
+        "slug": "github-copilot-cli",
+        "why": "Runs GitHub's terminal coding agent to read repositories, edit code, and execute shell workflows."
+      },
+      {
+        "slug": "azure-devops-mcp",
+        "why": "Connects the coding agent to Azure DevOps repositories, work items, pull requests, and pipelines over MCP."
+      },
+      {
+        "slug": "tinyfish",
+        "why": "Runs multi-step browser tasks and live web extraction through a hosted MCP server or CLI."
+      },
+      {
+        "slug": "rivet-agentos",
+        "why": "Provides an isolated, stateful runtime and sandbox for executing long-running agents safely."
+      },
+      {
+        "slug": "microsoft-waza",
+        "why": "Tests and benchmarks agent skills from the CLI before merging workflow changes."
+      }
+    ]
+  },
+  {
     "slug": "ship-agents-to-production",
     "title": "Ship an agent into your own cloud",
     "promise": "A cloud framework, a headless browser, a guardrail, and a repo map for the coding agent.",
     "week": "2026-12-11",
     "items": [
-      {"slug": "encore", "why": "Ships the agent into your cloud."},
-      {"slug": "lightpanda", "why": "Headless browser built for agents."},
-      {"slug": "superagent", "why": "Screens prompts and outputs."},
-      {"slug": "ripwire", "why": "Maps a repository so a coding agent can search it."},
-      {"slug": "culture-amp", "why": "Hosted MCP for the team data the agent reads."}
+      {
+        "slug": "encore",
+        "why": "Ships the agent into your cloud."
+      },
+      {
+        "slug": "lightpanda",
+        "why": "Headless browser built for agents."
+      },
+      {
+        "slug": "superagent",
+        "why": "Screens prompts and outputs."
+      },
+      {
+        "slug": "ripwire",
+        "why": "Maps a repository so a coding agent can search it."
+      },
+      {
+        "slug": "culture-amp",
+        "why": "Hosted MCP for the team data the agent reads."
+      }
     ]
   },
   {

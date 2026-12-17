@@ -1,0 +1,42 @@
+{
+  "id": "alibaba-skill-up",
+  "name": "Alibaba Skill-Up",
+  "slug": "alibaba-skill-up",
+  "description": "Evaluates AI agent skills and environments with reproducible benchmarks and evolves skill definitions using evidence-driven loops from Alibaba.",
+  "providerName": "Alibaba",
+  "providerUrl": "https://www.alibabacloud.com",
+  "agentUrl": "https://github.com/alibaba/skill-up",
+  "categories": [
+    "code-devtools",
+    "infrastructure"
+  ],
+  "tags": [
+    "evals",
+    "evaluation",
+    "skill-benchmarking",
+    "alibaba",
+    "prompt-testing",
+    "python-sdk"
+  ],
+  "skills": [],
+  "authType": "apiKey",
+  "supportsStreaming": false,
+  "supportsPushNotifications": false,
+  "status": "published",
+  "featured": false,
+  "verified": true,
+  "official": true,
+  "tier": "free",
+  "discoveredBy": "manual",
+  "accessMethods": [
+    "cli",
+    "api"
+  ],
+  "createdAt": "2026-12-17T06:28:03.028Z",
+  "updatedAt": "2026-12-17T06:28:03.028Z",
+  "openSource": true,
+  "license": "Apache-2.0",
+  "deployment": [
+    "local"
+  ]
+}

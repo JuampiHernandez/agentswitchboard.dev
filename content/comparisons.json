@@ -1,6 +1,14 @@
 [
   {
     "items": [
+      "github-copilot-cli",
+      "claude-code",
+      "codex-cli"
+    ],
+    "intro": "Three official terminal coding agents: GitHub Copilot CLI runs agentic coding from GitHub, Claude Code edits codebases and connects to MCP servers, and Codex CLI runs inside an OS sandbox with headless exec."
+  },
+  {
+    "items": [
       "falkordb",
       "neo4j-mcp"
     ],

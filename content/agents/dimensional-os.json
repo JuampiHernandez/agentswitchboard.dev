@@ -1,0 +1,42 @@
+{
+  "id": "dimensional-os",
+  "name": "Dimensional OS",
+  "slug": "dimensional-os",
+  "description": "Commands robots, humanoids, quadrupeds, and drones in natural language through an open-source Python agentic OS with CLI and MCP interfaces.",
+  "providerName": "Dimensional",
+  "providerUrl": "https://dimensional.org",
+  "agentUrl": "https://github.com/dimensionalOS/dimos",
+  "categories": [
+    "autonomous-agents",
+    "infrastructure"
+  ],
+  "tags": [
+    "robotics",
+    "physical-space",
+    "embodied-agents",
+    "python-sdk",
+    "mcp-server",
+    "drone-control"
+  ],
+  "skills": [],
+  "authType": "none",
+  "supportsStreaming": true,
+  "supportsPushNotifications": false,
+  "status": "published",
+  "featured": false,
+  "verified": true,
+  "tier": "free",
+  "discoveredBy": "manual",
+  "accessMethods": [
+    "api",
+    "cli",
+    "mcp"
+  ],
+  "createdAt": "2026-12-17T06:28:03.129Z",
+  "updatedAt": "2026-12-17T06:28:03.129Z",
+  "openSource": true,
+  "license": "Apache-2.0",
+  "deployment": [
+    "local"
+  ]
+}

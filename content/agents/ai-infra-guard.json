@@ -1,0 +1,54 @@
+{
+  "id": "ai-infra-guard",
+  "name": "Tencent AI-Infra-Guard",
+  "slug": "ai-infra-guard",
+  "description": "Scans MCP servers, agent skills, AI infrastructure, and LLM deployments for vulnerabilities and jailbreaks in Tencent's full-stack AI red-teaming suite.",
+  "providerName": "Tencent",
+  "providerUrl": "https://www.tencent.com",
+  "agentUrl": "https://github.com/Tencent/AI-Infra-Guard",
+  "categories": [
+    "security",
+    "infrastructure"
+  ],
+  "tags": [
+    "red-teaming",
+    "mcp-security",
+    "vulnerability-scanning",
+    "jailbreak-eval",
+    "tencent",
+    "security-scanner"
+  ],
+  "skills": [
+    {
+      "id": "mcp-security-scan",
+      "name": "MCP Security Scan",
+      "description": "Audits MCP server configurations and source code for prompt injection, tool poisoning, and misconfigurations."
+    },
+    {
+      "id": "infra-vulnerability-scan",
+      "name": "AI Infra Scan",
+      "description": "Detects exposed AI infrastructure components and known CVEs across self-hosted model serving stacks."
+    }
+  ],
+  "authType": "none",
+  "supportsStreaming": false,
+  "supportsPushNotifications": false,
+  "status": "published",
+  "featured": false,
+  "verified": true,
+  "official": true,
+  "tier": "free",
+  "discoveredBy": "manual",
+  "accessMethods": [
+    "cli",
+    "api"
+  ],
+  "createdAt": "2026-12-17T06:28:02.955Z",
+  "updatedAt": "2026-12-17T06:28:02.955Z",
+  "openSource": true,
+  "license": "Apache-2.0",
+  "deployment": [
+    "self-hosted",
+    "local"
+  ]
+}

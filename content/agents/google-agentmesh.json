@@ -1,0 +1,47 @@
+{
+  "id": "google-agentmesh",
+  "name": "Google Agent Mesh",
+  "slug": "google-agentmesh",
+  "description": "Connects agents over a private mesh network with cryptographic identities so agents discover, publish, and invoke tools securely across hosts.",
+  "providerName": "Google",
+  "providerUrl": "https://about.google",
+  "agentUrl": "https://github.com/google/agentmesh",
+  "categories": [
+    "infrastructure",
+    "agent-identity"
+  ],
+  "tags": [
+    "agent-identity",
+    "service-mesh",
+    "cryptographic-auth",
+    "private-networking",
+    "google",
+    "daemon"
+  ],
+  "skills": [],
+  "authType": "oauth2",
+  "supportsStreaming": true,
+  "supportsPushNotifications": false,
+  "install": {
+    "type": "binary",
+    "command": "curl -sL https://google.github.io/agentmesh/install.sh | bash"
+  },
+  "status": "published",
+  "featured": false,
+  "verified": true,
+  "official": true,
+  "tier": "free",
+  "discoveredBy": "manual",
+  "accessMethods": [
+    "cli",
+    "api"
+  ],
+  "createdAt": "2026-12-17T06:28:03.022Z",
+  "updatedAt": "2026-12-17T06:28:03.022Z",
+  "openSource": true,
+  "license": "Apache-2.0",
+  "deployment": [
+    "local",
+    "self-hosted"
+  ]
+}

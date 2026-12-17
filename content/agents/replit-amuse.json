@@ -1,0 +1,42 @@
+{
+  "id": "replit-amuse",
+  "name": "Replit Amuse",
+  "slug": "replit-amuse",
+  "description": "Runs Replit's self-hosted personal AI agent locally with live browser automation, web research, reminders, small apps, and approval gates before actions.",
+  "providerName": "Replit",
+  "providerUrl": "https://replit.com",
+  "agentUrl": "https://github.com/replit/amuse",
+  "categories": [
+    "autonomous-agents",
+    "browser-computer"
+  ],
+  "tags": [
+    "personal-assistant",
+    "browser-automation",
+    "web-research",
+    "self-hosted",
+    "replit",
+    "human-in-the-loop"
+  ],
+  "skills": [],
+  "authType": "apiKey",
+  "supportsStreaming": true,
+  "supportsPushNotifications": false,
+  "status": "published",
+  "featured": false,
+  "verified": true,
+  "official": true,
+  "tier": "free",
+  "discoveredBy": "manual",
+  "accessMethods": [
+    "cli"
+  ],
+  "createdAt": "2026-12-17T06:28:03.075Z",
+  "updatedAt": "2026-12-17T06:28:03.075Z",
+  "openSource": true,
+  "license": "Apache-2.0",
+  "deployment": [
+    "local",
+    "self-hosted"
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "id": "codeg",
+  "name": "Codeg",
+  "slug": "codeg",
+  "description": "Aggregates and orchestrates multi-agent coding sessions across Claude Code, Codex, OpenCode, and other CLI agents through `codeg-cli` and a self-hosted server.",
+  "providerName": "SpaceRing",
+  "providerUrl": "https://docs.codeg.app",
+  "agentUrl": "https://github.com/spacering-net/codeg",
+  "categories": [
+    "code-devtools",
+    "orchestration"
+  ],
+  "tags": [
+    "multi-agent",
+    "coding-workspace",
+    "agent-orchestration",
+    "codeg-cli",
+    "self-hosted",
+    "terminal-agent"
+  ],
+  "skills": [],
+  "authType": "none",
+  "supportsStreaming": true,
+  "supportsPushNotifications": false,
+  "status": "published",
+  "featured": false,
+  "verified": true,
+  "tier": "free",
+  "discoveredBy": "manual",
+  "accessMethods": [
+    "cli",
+    "api"
+  ],
+  "createdAt": "2026-12-17T06:28:03.099Z",
+  "updatedAt": "2026-12-17T06:28:03.099Z",
+  "openSource": true,
+  "license": "Apache-2.0",
+  "deployment": [
+    "local",
+    "self-hosted"
+  ]
+}

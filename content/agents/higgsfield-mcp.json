@@ -1,0 +1,47 @@
+{
+  "id": "higgsfield-mcp",
+  "name": "Higgsfield MCP",
+  "slug": "higgsfield-mcp",
+  "description": "Generates AI images and videos across 35+ creative models from any MCP client via Higgsfield's official OAuth-protected hosted MCP server and API.",
+  "providerName": "Higgsfield",
+  "providerUrl": "https://higgsfield.ai",
+  "agentUrl": "https://higgsfield.ai/mcp",
+  "categories": [
+    "content-media"
+  ],
+  "tags": [
+    "video-generation",
+    "image-generation",
+    "text-to-image",
+    "generate-video",
+    "hosted-mcp",
+    "higgsfield"
+  ],
+  "skills": [
+    {
+      "id": "generate-images-video",
+      "name": "Generate Images & Video",
+      "description": "Creates stylized images and motion videos from text prompts and reference frames across Higgsfield models."
+    }
+  ],
+  "authType": "oauth2",
+  "supportsStreaming": false,
+  "supportsPushNotifications": false,
+  "quickstartUrl": "https://higgsfield.ai/mcp",
+  "status": "published",
+  "featured": false,
+  "verified": true,
+  "official": true,
+  "tier": "free",
+  "discoveredBy": "manual",
+  "accessMethods": [
+    "mcp",
+    "api"
+  ],
+  "createdAt": "2026-12-17T06:28:03.084Z",
+  "updatedAt": "2026-12-17T06:28:03.084Z",
+  "openSource": false,
+  "deployment": [
+    "hosted"
+  ]
+}

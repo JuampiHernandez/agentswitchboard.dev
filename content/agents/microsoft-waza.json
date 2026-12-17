@@ -1,0 +1,47 @@
+{
+  "id": "microsoft-waza",
+  "name": "Microsoft Waza",
+  "slug": "microsoft-waza",
+  "description": "Tests and evaluates AI agent workflows, custom agents, and skills with repeatable scenarios, graders, evidence logs, and CI integration from Microsoft.",
+  "providerName": "Microsoft",
+  "providerUrl": "https://www.microsoft.com",
+  "agentUrl": "https://github.com/microsoft/waza",
+  "categories": [
+    "code-devtools",
+    "infrastructure"
+  ],
+  "tags": [
+    "evals",
+    "evaluation",
+    "ci-cd",
+    "skill-testing",
+    "microsoft",
+    "graders"
+  ],
+  "skills": [
+    {
+      "id": "run-skill-evals",
+      "name": "Run Skill Evals",
+      "description": "Executes repeatable benchmark scenarios against agent skills and outputs graded pass/fail reports for CI."
+    }
+  ],
+  "authType": "apiKey",
+  "supportsStreaming": false,
+  "supportsPushNotifications": false,
+  "status": "published",
+  "featured": false,
+  "verified": true,
+  "official": true,
+  "tier": "free",
+  "discoveredBy": "manual",
+  "accessMethods": [
+    "cli"
+  ],
+  "createdAt": "2026-12-17T06:28:03.037Z",
+  "updatedAt": "2026-12-17T06:28:03.037Z",
+  "openSource": true,
+  "license": "MIT",
+  "deployment": [
+    "local"
+  ]
+}

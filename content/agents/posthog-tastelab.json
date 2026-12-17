@@ -1,0 +1,44 @@
+{
+  "id": "posthog-tastelab",
+  "name": "PostHog TasteLab",
+  "slug": "posthog-tastelab",
+  "description": "Runs a local MCP server and interactive review canvas from PostHog so coding agents calibrate UI design, motion, and product copy with human feedback.",
+  "providerName": "PostHog",
+  "providerUrl": "https://posthog.com",
+  "agentUrl": "https://github.com/PostHog/tastelab",
+  "categories": [
+    "code-devtools",
+    "content-media"
+  ],
+  "tags": [
+    "ui-review",
+    "design-calibration",
+    "local-mcp",
+    "posthog",
+    "frontend-dev",
+    "copywriting"
+  ],
+  "skills": [],
+  "authType": "none",
+  "supportsStreaming": false,
+  "supportsPushNotifications": false,
+  "install": {
+    "type": "binary",
+    "command": "curl -fsSL https://raw.githubusercontent.com/PostHog/tastelab/main/install.sh | sh"
+  },
+  "status": "published",
+  "featured": false,
+  "verified": true,
+  "official": true,
+  "tier": "free",
+  "discoveredBy": "manual",
+  "accessMethods": [
+    "mcp",
+    "cli"
+  ],
+  "createdAt": "2026-12-17T06:28:03.044Z",
+  "updatedAt": "2026-12-17T06:28:03.044Z",
+  "deployment": [
+    "local"
+  ]
+}

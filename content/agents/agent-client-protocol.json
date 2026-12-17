@@ -1,0 +1,41 @@
+{
+  "id": "agent-client-protocol",
+  "name": "Agent Client Protocol",
+  "slug": "agent-client-protocol",
+  "description": "Standardizes editor-to-agent communication with an open protocol specification, SDKs, and CLI so any code editor connects to any coding agent.",
+  "providerName": "Agent Client Protocol",
+  "providerUrl": "https://agentclientprotocol.com",
+  "agentUrl": "https://github.com/agentclientprotocol/agent-client-protocol",
+  "categories": [
+    "code-devtools",
+    "infrastructure"
+  ],
+  "tags": [
+    "code-editor",
+    "protocol",
+    "acp",
+    "agentic-coding",
+    "interoperability",
+    "sdk"
+  ],
+  "skills": [],
+  "authType": "none",
+  "supportsStreaming": true,
+  "supportsPushNotifications": false,
+  "status": "published",
+  "featured": false,
+  "verified": true,
+  "tier": "free",
+  "discoveredBy": "manual",
+  "accessMethods": [
+    "api",
+    "cli"
+  ],
+  "createdAt": "2026-12-17T06:28:03.124Z",
+  "updatedAt": "2026-12-17T06:28:03.124Z",
+  "openSource": true,
+  "license": "Apache-2.0",
+  "deployment": [
+    "local"
+  ]
+}

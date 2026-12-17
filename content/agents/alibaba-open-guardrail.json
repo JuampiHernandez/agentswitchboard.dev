@@ -1,0 +1,42 @@
+{
+  "id": "alibaba-open-guardrail",
+  "name": "Alibaba OpenGuardrail",
+  "slug": "alibaba-open-guardrail",
+  "description": "Gates AI agent tool calls and production actions with deterministic, evidence-based policy checks from Alibaba before risky operations execute.",
+  "providerName": "Alibaba",
+  "providerUrl": "https://www.alibabacloud.com",
+  "agentUrl": "https://github.com/alibaba/open-guardrail",
+  "categories": [
+    "security",
+    "infrastructure"
+  ],
+  "tags": [
+    "guardrails",
+    "policy-enforcement",
+    "action-gating",
+    "alibaba",
+    "safety",
+    "self-hosted"
+  ],
+  "skills": [],
+  "authType": "apiKey",
+  "supportsStreaming": false,
+  "supportsPushNotifications": false,
+  "status": "published",
+  "featured": false,
+  "verified": true,
+  "official": true,
+  "tier": "free",
+  "discoveredBy": "manual",
+  "accessMethods": [
+    "api"
+  ],
+  "createdAt": "2026-12-17T06:28:03.063Z",
+  "updatedAt": "2026-12-17T06:28:03.063Z",
+  "openSource": true,
+  "license": "Apache-2.0",
+  "deployment": [
+    "self-hosted",
+    "local"
+  ]
+}

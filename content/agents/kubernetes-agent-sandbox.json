@@ -1,0 +1,41 @@
+{
+  "id": "kubernetes-agent-sandbox",
+  "name": "Kubernetes Agent Sandbox",
+  "slug": "kubernetes-agent-sandbox",
+  "description": "Manages isolated, stateful singleton container sandboxes for AI agent runtimes and code execution using Kubernetes SIGs' official controller and API.",
+  "providerName": "Kubernetes SIGs",
+  "providerUrl": "https://agent-sandbox.sigs.k8s.io",
+  "agentUrl": "https://github.com/kubernetes-sigs/agent-sandbox",
+  "categories": [
+    "infrastructure",
+    "security"
+  ],
+  "tags": [
+    "kubernetes",
+    "sandbox",
+    "code-execution",
+    "isolated",
+    "containers",
+    "stateful-workloads"
+  ],
+  "skills": [],
+  "authType": "bearer",
+  "supportsStreaming": false,
+  "supportsPushNotifications": false,
+  "status": "published",
+  "featured": false,
+  "verified": true,
+  "tier": "free",
+  "discoveredBy": "manual",
+  "accessMethods": [
+    "api",
+    "cli"
+  ],
+  "createdAt": "2026-12-17T06:28:03.110Z",
+  "updatedAt": "2026-12-17T06:28:03.110Z",
+  "openSource": true,
+  "license": "Apache-2.0",
+  "deployment": [
+    "self-hosted"
+  ]
+}

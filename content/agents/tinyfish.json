@@ -1,0 +1,50 @@
+{
+  "id": "tinyfish",
+  "name": "TinyFish",
+  "slug": "tinyfish",
+  "description": "Automates multi-step web tasks, structured extraction, and remote browser workflows for AI agents through TinyFish's hosted OAuth MCP server, REST API, and CLI.",
+  "providerName": "TinyFish",
+  "providerUrl": "https://www.tinyfish.ai",
+  "agentUrl": "https://www.tinyfish.ai",
+  "categories": [
+    "browser-computer",
+    "research",
+    "data-analytics"
+  ],
+  "tags": [
+    "browser-automation",
+    "scraping",
+    "web-data",
+    "headless",
+    "hosted-mcp",
+    "tinyfish"
+  ],
+  "skills": [
+    {
+      "id": "run-web-agent",
+      "name": "Run Web Agent Tasks",
+      "description": "Navigates live websites, completes multi-step browser flows, and returns structured JSON results over MCP or API."
+    }
+  ],
+  "authType": "oauth2",
+  "supportsStreaming": true,
+  "supportsPushNotifications": false,
+  "mcpEndpoint": "https://agent.tinyfish.ai/mcp",
+  "quickstartUrl": "https://docs.tinyfish.ai/mcp",
+  "status": "published",
+  "featured": false,
+  "verified": true,
+  "tier": "free",
+  "discoveredBy": "manual",
+  "accessMethods": [
+    "mcp",
+    "api",
+    "cli"
+  ],
+  "createdAt": "2026-12-17T06:28:03.189Z",
+  "updatedAt": "2026-12-17T06:28:03.189Z",
+  "openSource": false,
+  "deployment": [
+    "hosted"
+  ]
+}

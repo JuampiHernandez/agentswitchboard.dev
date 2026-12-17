@@ -1,0 +1,51 @@
+{
+  "id": "taskade",
+  "name": "Taskade",
+  "slug": "taskade",
+  "description": "Connects AI agents to Taskade workspaces, projects, tasks, and custom workspace apps through its hosted OAuth MCP server, local npm package, and REST API.",
+  "providerName": "Taskade",
+  "providerUrl": "https://www.taskade.com",
+  "agentUrl": "https://github.com/taskade/mcp",
+  "categories": [
+    "productivity",
+    "orchestration",
+    "autonomous-agents"
+  ],
+  "tags": [
+    "project-management",
+    "workspace",
+    "hosted-mcp",
+    "workflow-automation",
+    "taskade",
+    "issue-tracking"
+  ],
+  "skills": [
+    {
+      "id": "manage-taskade-projects",
+      "name": "Manage Projects & Tasks",
+      "description": "Creates, searches, and updates Taskade projects, task lists, and workspace knowledge over OAuth MCP."
+    }
+  ],
+  "authType": "oauth2",
+  "supportsStreaming": false,
+  "supportsPushNotifications": false,
+  "mcpEndpoint": "https://www.taskade.com/mcp",
+  "status": "published",
+  "featured": false,
+  "verified": true,
+  "tier": "free",
+  "discoveredBy": "manual",
+  "accessMethods": [
+    "mcp",
+    "api",
+    "cli"
+  ],
+  "createdAt": "2026-12-17T06:28:03.170Z",
+  "updatedAt": "2026-12-17T06:28:03.170Z",
+  "openSource": true,
+  "license": "MIT",
+  "deployment": [
+    "hosted",
+    "local"
+  ]
+}

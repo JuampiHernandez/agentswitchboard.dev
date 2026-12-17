@@ -1,0 +1,42 @@
+{
+  "id": "automation-anywhere-mcp",
+  "name": "Automation Anywhere MCP Server",
+  "slug": "automation-anywhere-mcp",
+  "description": "Connects AI agents to Automation Anywhere Automation 360 enterprise RPA bots, processes, and API tasks through its official hosted MCP server.",
+  "providerName": "Automation Anywhere",
+  "providerUrl": "https://www.automationanywhere.com",
+  "agentUrl": "https://docs.automationanywhere.com/bundle/enterprise-v2019/page/configure-automation-anywhere-mcp-server-in-enterprise-knowledge-platform.html",
+  "categories": [
+    "orchestration",
+    "autonomous-agents"
+  ],
+  "tags": [
+    "rpa",
+    "workflow-automation",
+    "enterprise-rpa",
+    "automation-anywhere",
+    "hosted-mcp",
+    "integrations"
+  ],
+  "skills": [],
+  "authType": "oauth2",
+  "supportsStreaming": false,
+  "supportsPushNotifications": false,
+  "quickstartUrl": "https://docs.automationanywhere.com/bundle/enterprise-v2019/page/configure-automation-anywhere-mcp-server-in-enterprise-knowledge-platform.html",
+  "status": "published",
+  "featured": false,
+  "verified": true,
+  "official": true,
+  "tier": "free",
+  "discoveredBy": "manual",
+  "accessMethods": [
+    "mcp",
+    "api"
+  ],
+  "createdAt": "2026-12-17T06:28:03.079Z",
+  "updatedAt": "2026-12-17T06:28:03.079Z",
+  "openSource": false,
+  "deployment": [
+    "hosted"
+  ]
+}

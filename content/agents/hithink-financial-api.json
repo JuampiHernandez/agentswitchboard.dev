@@ -1,0 +1,43 @@
+{
+  "id": "hithink-financial-api",
+  "name": "Hithink Financial API",
+  "slug": "hithink-financial-api",
+  "description": "Fetches real-time and historical China A-share stock quotes, financial statements, indices, and sector data via Tonghuashun's API, MCP, and CLI.",
+  "providerName": "Hithink RoyalFlush (Tonghuashun)",
+  "providerUrl": "https://fuyao.aicubes.cn",
+  "agentUrl": "https://github.com/Hithink-Tech-Org/Financial-API",
+  "categories": [
+    "finance",
+    "data-analytics"
+  ],
+  "tags": [
+    "market-data",
+    "financial-data",
+    "a-shares",
+    "quantitative-research",
+    "mcp-server",
+    "stock-quotes"
+  ],
+  "skills": [],
+  "authType": "apiKey",
+  "supportsStreaming": false,
+  "supportsPushNotifications": false,
+  "status": "published",
+  "featured": false,
+  "verified": true,
+  "tier": "free",
+  "discoveredBy": "manual",
+  "accessMethods": [
+    "api",
+    "mcp",
+    "cli"
+  ],
+  "createdAt": "2026-12-17T06:28:03.094Z",
+  "updatedAt": "2026-12-17T06:28:03.094Z",
+  "openSource": true,
+  "license": "MIT",
+  "deployment": [
+    "hosted",
+    "local"
+  ]
+}

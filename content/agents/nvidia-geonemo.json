@@ -1,0 +1,43 @@
+{
+  "id": "nvidia-geonemo",
+  "name": "NVIDIA GeoNeMo",
+  "slug": "nvidia-geonemo",
+  "description": "Equips general-purpose AI agents with geospatial analysis tools, Earth-observation skills, and domain workflows in NVIDIA's open-source GeoNeMo toolkit.",
+  "providerName": "NVIDIA",
+  "providerUrl": "https://www.nvidia.com",
+  "agentUrl": "https://github.com/NVIDIA/GeoNeMo",
+  "categories": [
+    "research",
+    "data-analytics"
+  ],
+  "tags": [
+    "geospatial",
+    "earth-observation",
+    "scientific-computing",
+    "nvidia",
+    "python-sdk",
+    "spatial-analysis"
+  ],
+  "skills": [],
+  "authType": "none",
+  "supportsStreaming": false,
+  "supportsPushNotifications": false,
+  "status": "published",
+  "featured": false,
+  "verified": true,
+  "official": true,
+  "tier": "free",
+  "discoveredBy": "manual",
+  "accessMethods": [
+    "api",
+    "cli"
+  ],
+  "createdAt": "2026-12-17T06:28:03.054Z",
+  "updatedAt": "2026-12-17T06:28:03.054Z",
+  "openSource": true,
+  "license": "Apache-2.0",
+  "deployment": [
+    "local",
+    "self-hosted"
+  ]
+}

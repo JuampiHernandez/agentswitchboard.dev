@@ -1,0 +1,46 @@
+{
+  "id": "davinci-resolve-mcp",
+  "name": "DaVinci Resolve MCP",
+  "slug": "davinci-resolve-mcp",
+  "description": "Connects AI agents to DaVinci Resolve Studio over local MCP to edit timelines, manage media pools, apply color grades, and trigger video renders.",
+  "providerName": "Samuel Gursky",
+  "providerUrl": "https://github.com/samuelgursky",
+  "agentUrl": "https://github.com/samuelgursky/davinci-resolve-mcp",
+  "categories": [
+    "content-media"
+  ],
+  "tags": [
+    "video-editing",
+    "davinci-resolve",
+    "local-mcp",
+    "color-grading",
+    "post-production",
+    "timeline"
+  ],
+  "skills": [
+    {
+      "id": "edit-resolve-timeline",
+      "name": "Edit Resolve Timelines",
+      "description": "Edits timelines, arranges clips, adjusts color grades, and manages media pool assets in DaVinci Resolve."
+    }
+  ],
+  "authType": "none",
+  "supportsStreaming": false,
+  "supportsPushNotifications": false,
+  "mcpCommand": "npx davinci-resolve-mcp setup",
+  "status": "published",
+  "featured": false,
+  "verified": true,
+  "tier": "free",
+  "discoveredBy": "manual",
+  "accessMethods": [
+    "mcp"
+  ],
+  "createdAt": "2026-12-17T06:28:03.134Z",
+  "updatedAt": "2026-12-17T06:28:03.134Z",
+  "openSource": true,
+  "license": "MIT",
+  "deployment": [
+    "local"
+  ]
+}

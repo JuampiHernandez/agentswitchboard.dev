@@ -1,0 +1,43 @@
+{
+  "id": "prest",
+  "name": "pREST",
+  "slug": "prest",
+  "description": "Serves instant REST and MCP APIs on top of PostgreSQL and MySQL databases with CRUD, custom SQL endpoints, authentication, and ACL policies.",
+  "providerName": "pREST",
+  "providerUrl": "https://www.prestd.com",
+  "agentUrl": "https://github.com/prest/prest",
+  "categories": [
+    "data-analytics",
+    "infrastructure"
+  ],
+  "tags": [
+    "postgres",
+    "mysql",
+    "sql",
+    "database",
+    "rest-api",
+    "mcp-server"
+  ],
+  "skills": [],
+  "authType": "bearer",
+  "supportsStreaming": false,
+  "supportsPushNotifications": false,
+  "status": "published",
+  "featured": false,
+  "verified": true,
+  "tier": "free",
+  "discoveredBy": "manual",
+  "accessMethods": [
+    "mcp",
+    "api",
+    "cli"
+  ],
+  "createdAt": "2026-12-17T06:28:03.160Z",
+  "updatedAt": "2026-12-17T06:28:03.160Z",
+  "openSource": true,
+  "license": "MIT",
+  "deployment": [
+    "self-hosted",
+    "local"
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "id": "azure-data-api-builder",
+  "name": "Azure Data API Builder",
+  "slug": "azure-data-api-builder",
+  "description": "Exposes SQL Server, PostgreSQL, MySQL, and Cosmos DB tables as instant REST, GraphQL, and MCP endpoints with role-based access control from Microsoft.",
+  "providerName": "Microsoft",
+  "providerUrl": "https://www.microsoft.com",
+  "agentUrl": "https://github.com/Azure/data-api-builder",
+  "categories": [
+    "data-analytics",
+    "infrastructure"
+  ],
+  "tags": [
+    "database",
+    "sql",
+    "postgres",
+    "graphql",
+    "mcp-server",
+    "azure"
+  ],
+  "skills": [
+    {
+      "id": "query-database-mcp",
+      "name": "Query Databases via MCP",
+      "description": "Translates MCP tool calls and REST or GraphQL requests into parameterized queries against configured SQL stores."
+    }
+  ],
+  "authType": "oauth2",
+  "supportsStreaming": false,
+  "supportsPushNotifications": false,
+  "status": "published",
+  "featured": false,
+  "verified": true,
+  "official": true,
+  "tier": "free",
+  "discoveredBy": "manual",
+  "accessMethods": [
+    "mcp",
+    "api",
+    "cli"
+  ],
+  "createdAt": "2026-12-17T06:28:03.032Z",
+  "updatedAt": "2026-12-17T06:28:03.032Z",
+  "openSource": true,
+  "license": "MIT",
+  "deployment": [
+    "self-hosted",
+    "hosted",
+    "local"
+  ]
+}

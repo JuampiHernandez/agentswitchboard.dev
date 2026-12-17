@@ -1,0 +1,42 @@
+{
+  "id": "agentscope-reme",
+  "name": "ReMe",
+  "slug": "agentscope-reme",
+  "description": "Manages persistent long-term memory for AI agents with extraction, refinement, and retrieval APIs from Alibaba's AgentScope team.",
+  "providerName": "Alibaba",
+  "providerUrl": "https://www.alibabacloud.com",
+  "agentUrl": "https://github.com/agentscope-ai/ReMe",
+  "categories": [
+    "memory-state",
+    "infrastructure"
+  ],
+  "tags": [
+    "agent-memory",
+    "long-term-memory",
+    "persistent-memory",
+    "agentscope",
+    "alibaba",
+    "python-sdk"
+  ],
+  "skills": [],
+  "authType": "none",
+  "supportsStreaming": false,
+  "supportsPushNotifications": false,
+  "status": "published",
+  "featured": false,
+  "verified": true,
+  "official": true,
+  "tier": "free",
+  "discoveredBy": "manual",
+  "accessMethods": [
+    "api"
+  ],
+  "createdAt": "2026-12-17T06:28:02.986Z",
+  "updatedAt": "2026-12-17T06:28:02.986Z",
+  "openSource": true,
+  "license": "Apache-2.0",
+  "deployment": [
+    "local",
+    "self-hosted"
+  ]
+}

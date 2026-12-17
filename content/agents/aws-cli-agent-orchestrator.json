@@ -1,0 +1,41 @@
+{
+  "id": "aws-cli-agent-orchestrator",
+  "name": "AWS CLI Agent Orchestrator",
+  "slug": "aws-cli-agent-orchestrator",
+  "description": "Orchestrates multiple terminal coding agents like Claude Code, Kiro, and Codex across isolated tmux sessions from AWS Labs.",
+  "providerName": "Amazon (AWS)",
+  "providerUrl": "https://aws.amazon.com",
+  "agentUrl": "https://github.com/awslabs/cli-agent-orchestrator",
+  "categories": [
+    "orchestration",
+    "code-devtools"
+  ],
+  "tags": [
+    "multi-agent",
+    "agent-orchestration",
+    "tmux",
+    "terminal-agent",
+    "aws",
+    "coding-cli"
+  ],
+  "skills": [],
+  "authType": "none",
+  "supportsStreaming": true,
+  "supportsPushNotifications": false,
+  "status": "published",
+  "featured": false,
+  "verified": true,
+  "official": true,
+  "tier": "free",
+  "discoveredBy": "manual",
+  "accessMethods": [
+    "cli"
+  ],
+  "createdAt": "2026-12-17T06:28:03.017Z",
+  "updatedAt": "2026-12-17T06:28:03.017Z",
+  "openSource": true,
+  "license": "Apache-2.0",
+  "deployment": [
+    "local"
+  ]
+}

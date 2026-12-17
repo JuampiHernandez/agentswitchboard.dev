@@ -1,0 +1,48 @@
+{
+  "id": "github-agentic-workflows",
+  "name": "GitHub Agentic Workflows",
+  "slug": "github-agentic-workflows",
+  "description": "Authors, validates, and runs agentic GitHub Actions workflows from Markdown specifications through GitHub's official `gh-aw` CLI extension.",
+  "providerName": "GitHub",
+  "providerUrl": "https://github.com",
+  "agentUrl": "https://github.com/github/gh-aw",
+  "categories": [
+    "code-devtools",
+    "orchestration"
+  ],
+  "tags": [
+    "github-actions",
+    "ci-cd",
+    "gh-cli",
+    "workflow-automation",
+    "repositories",
+    "github"
+  ],
+  "skills": [
+    {
+      "id": "compile-agentic-workflows",
+      "name": "Compile Agentic Workflows",
+      "description": "Compiles Markdown workflow definitions into GitHub Actions YAML with scoped permissions and guardrails."
+    }
+  ],
+  "authType": "oauth2",
+  "supportsStreaming": false,
+  "supportsPushNotifications": false,
+  "status": "published",
+  "featured": false,
+  "verified": true,
+  "official": true,
+  "tier": "free",
+  "discoveredBy": "manual",
+  "accessMethods": [
+    "cli"
+  ],
+  "createdAt": "2026-12-17T06:28:02.960Z",
+  "updatedAt": "2026-12-17T06:28:02.960Z",
+  "openSource": true,
+  "license": "MIT",
+  "deployment": [
+    "hosted",
+    "local"
+  ]
+}
